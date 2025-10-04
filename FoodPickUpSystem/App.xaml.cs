@@ -1,14 +1,16 @@
-﻿using System.Configuration;
-using System.Data;
-using System.Windows;
+﻿using System.Windows;
+using FoodPickUpSystem.Pages.CommonPages;
 
 namespace FoodPickUpSystem
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+            var login = new LoginPage();
+            System.Windows.Application.Current.MainWindow = login;
+            login.Show();
+        }
     }
-
 }

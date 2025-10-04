@@ -12,14 +12,14 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace FoodPickUpSystem.Pages.StallPages
+namespace FoodPickUpSystem.Pages.CommonPages
 {
     /// <summary>
-    /// Interaction logic for StallOne.xaml
+    /// Interaction logic for TestWindow.xaml
     /// </summary>
-    public partial class StallOne : Window
+    public partial class TestWindow : Window
     {
-        public StallOne()
+        public TestWindow()
         {
             InitializeComponent();
         }

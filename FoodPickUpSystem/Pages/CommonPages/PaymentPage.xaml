@@ -1,0 +1,58 @@
+﻿<Window x:Class="FoodPickUpSystem.Pages.CommonPages.PaymentPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PaymentPage" WindowStyle="None" AllowsTransparency="True" Height="720" Width="960" WindowStartupLocation="CenterScreen">
+
+    <Grid Background="White">
+        <Border BorderBrush="#FFC7C5C5" BorderThickness="1" HorizontalAlignment="Center" Height="51" VerticalAlignment="Top" Width="920" CornerRadius="10,10,10,10" RenderTransformOrigin="0.449,0.491" Margin="0,10,0,0"/>
+        <Button Content="–" Click="MinimizeButton_Click" Margin="0,-650,-840,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
+        <Button Content="X" Click="CloseButton_Click" Margin="0,-650,-890,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
+
+        <Button Content="Cart" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="480,20,0,0" VerticalAlignment="Top" Width="89" Background="{x:Null}" BorderBrush="{x:Null}" Click="Button_Click" RenderTransformOrigin="0.492,-0.206"/>
+        <Button x:Name="Home" Content="Home" FontSize="14" Foreground="#FF61001B" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="386,20,0,0" VerticalAlignment="Top" Width="94" Background="{x:Null}" BorderBrush="{x:Null}" RenderTransformOrigin="-0.83,0.594" Click="Home_Click"/>
+
+        <TextBlock Text="Payment Details" FontSize="30" FontWeight="Bold" FontFamily="Montserrat" Margin="30,99,30,56"/>
+
+        <StackPanel Margin="30,150,600,90">
+            <TextBlock Text="Full Name" FontSize="16" FontWeight="SemiBold"/>
+            <Border CornerRadius="10" BorderBrush="#FFD8D6D6" BorderThickness="2" Background="White" Height="41" Width="314" Margin="0,0,0,10">
+                <TextBox x:Name="NameInput" Margin="8,1,8,1" IsReadOnly="True" Background="White" BorderThickness="0"/>
+            </Border>
+
+            <TextBlock Text="Contact Number" FontSize="16" FontWeight="SemiBold"/>
+            <Border CornerRadius="10" BorderBrush="#FFD8D6D6" BorderThickness="2" Background="White" Height="41" Width="314" Margin="0,0,0,10">
+                <TextBox x:Name="ContactInput" Margin="8,1,8,1" Background="White" BorderThickness="0"/>
+            </Border>
+
+            <TextBlock Text="Payment Method" FontSize="16" FontWeight="SemiBold"/>
+            <Border CornerRadius="10" BorderBrush="#FFD8D6D6" BorderThickness="2" Background="#E0DEDB" Height="41" Width="314" Margin="0,0,0,10">
+                <ComboBox x:Name="PaymentMethod" Margin="4,1,4,1" Background="#E0DEDB" BorderThickness="0" BorderBrush="#E0DEDB">
+                    <ComboBoxItem Content="Cash on Delivery"/>
+                    <ComboBoxItem Content="GCash"/>
+                    <ComboBoxItem Content="Credit/Debit Card"/>
+                </ComboBox>
+            </Border>
+
+            <TextBlock Text="Reference / Card Number" FontSize="16" FontWeight="SemiBold"/>
+            <Border CornerRadius="10" BorderBrush="#FFD8D6D6" BorderThickness="2" Background="White" Height="41" Width="314" Margin="0,0,0,10">
+                <TextBox x:Name="ReferenceInput" Margin="8,1,8,1" Background="White" BorderThickness="0"/>
+            </Border>
+        </StackPanel>
+
+        <StackPanel Margin="480,100,30,125">
+            <TextBlock Text="Order Summary" FontSize="30" FontWeight="Bold" Margin="0,0,0,10"/>
+            <TextBlock Text="Total Amount:" FontSize="20"/>
+            <TextBlock x:Name="TotalAmountLabel" FontSize="20" FontWeight="Bold" Foreground="#61001B" Margin="0,0,0,20"/>
+            <Border CornerRadius="10" BorderBrush="#61001B" BorderThickness="2" Background="#FF61001B" Height="57" Width="262">
+                <Button Content="Confirm and Pay" Click="ConfirmPayment_Click"
+                    FontSize="16" FontWeight="SemiBold" Foreground="White"
+                    Background="#61001B" BorderThickness="0" Height="44" Width="250"/>
+            </Border>
+
+        </StackPanel>
+
+        <Image x:Name="LoadingSpinner" Source="/Images/loadingSpinner.png" Width="100" Height="100"
+       HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+
+    </Grid>
+</Window>

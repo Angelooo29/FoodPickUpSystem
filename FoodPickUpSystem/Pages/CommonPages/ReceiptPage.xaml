@@ -1,0 +1,47 @@
+﻿<Window x:Class="FoodPickUpSystem.Pages.CommonPages.ReceiptPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ReceiptPage" WindowStyle="None" AllowsTransparency="True" Height="720" Width="960" WindowStartupLocation="CenterScreen">
+
+    <Grid Background="White">
+        <Button Content="–" Click="MinimizeButton_Click" Margin="0,-650,-840,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
+        <Button Content="X" Click="CloseButton_Click" Margin="0,-650,-890,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
+
+        <TextBlock x:Name="ThankYouText" Text="Thank You!" FontSize="48" FontWeight="Bold" Foreground="#61001B"
+                   HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,30,0,0">
+            <TextBlock.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1"
+                                             Duration="0:0:2" AutoReverse="True" RepeatBehavior="Forever"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </TextBlock.Triggers>
+        </TextBlock>
+
+        <StackPanel Margin="40,120,40,40">
+            <TextBlock Text="Order Receipt" FontSize="30" FontWeight="Bold" Margin="0,0,0,20"/>
+
+            <TextBlock x:Name="CustomerName" FontSize="20"/>
+            <TextBlock x:Name="ContactNumber" FontSize="20"/>
+            <TextBlock x:Name="PaymentMethodLabel" FontSize="20"/>
+            <TextBlock x:Name="DateLabel" FontSize="16" Margin="0,0,0,20"/>
+
+            <ItemsControl x:Name="ReceiptItems">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="0,5">
+                            <TextBlock Text="{Binding Name}" Width="150"/>
+                            <TextBlock Text="{Binding Quantity}" Width="50"/>
+                            <TextBlock Text="{Binding Price, StringFormat='₱{0:F2}'}" Width="100"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock x:Name="TotalLabel" FontSize="30" FontWeight="Bold" Margin="0,20,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

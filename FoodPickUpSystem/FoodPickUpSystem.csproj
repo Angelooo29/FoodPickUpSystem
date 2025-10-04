@@ -8,4 +8,309 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="Image\**" />
+    <EmbeddedResource Remove="Image\**" />
+    <None Remove="Image\**" />
+    <Page Remove="Image\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Pages\CommonPages\TestWindow.xaml.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Images\Adobo.jpg" />
+    <None Remove="Images\Afritada.jpg" />
+    <None Remove="Images\Americano.png" />
+    <None Remove="Images\Apple.png" />
+    <None Remove="Images\Avocado.1.png" />
+    <None Remove="Images\Avocado.2.png" />
+    <None Remove="Images\Avocado.png" />
+    <None Remove="Images\Banana.png" />
+    <None Remove="Images\Belly.png" />
+    <None Remove="Images\Bicol.jpg" />
+    <None Remove="Images\Bihon.jpg" />
+    <None Remove="Images\Blue.png" />
+    <None Remove="Images\Buko.png" />
+    <None Remove="Images\Buns.jpg" />
+    <None Remove="Images\BurgerCheese.png" />
+    <None Remove="Images\BurgerEgg.png" />
+    <None Remove="Images\Caldereta.jpg" />
+    <None Remove="Images\Cappuccino.png" />
+    <None Remove="Images\Caramel.jpg" />
+    <None Remove="Images\Caramel.png" />
+    <None Remove="Images\CCFrappe.png" />
+    <None Remove="Images\CheeseWaffle.png" />
+    <None Remove="Images\Choco.1.png" />
+    <None Remove="Images\Choco.jpg" />
+    <None Remove="Images\Choco.png" />
+    <None Remove="Images\ChocoChips.png" />
+    <None Remove="Images\ChocoFrappe.png" />
+    <None Remove="Images\ChocoShake.png" />
+    <None Remove="Images\ChocoWaffle.png" />
+    <None Remove="Images\Curry.jpg" />
+    <None Remove="Images\deleteIcon.png" />
+    <None Remove="Images\DoubleCheese.png" />
+    <None Remove="Images\Drink.1.png" />
+    <None Remove="Images\Drink.png" />
+    <None Remove="Images\Durian.1.png" />
+    <None Remove="Images\Durian.png" />
+    <None Remove="Images\EggSandwich.png" />
+    <None Remove="Images\Filipino.png" />
+    <None Remove="Images\Food.png" />
+    <None Remove="Images\FoodPoster.png" />
+    <None Remove="Images\Fresh.png" />
+    <None Remove="Images\Fruit.png" />
+    <None Remove="Images\Guyabano.png" />
+    <None Remove="Images\HamSandwich.png" />
+    <None Remove="Images\Hazelnut.png" />
+    <None Remove="Images\HotCheeseWaffle.png" />
+    <None Remove="Images\HotdogHam.png" />
+    <None Remove="Images\HotdogSandwich.jfif" />
+    <None Remove="Images\HotdogSandwich.png" />
+    <None Remove="Images\HotdogSpecial.png" />
+    <None Remove="Images\HotdogStick.png" />
+    <None Remove="Images\HotdogWaffle.jpg" />
+    <None Remove="Images\HotdogWaffle.png" />
+    <None Remove="Images\JumboHotdog.png" />
+    <None Remove="Images\loadingSpinner.png" />
+    <None Remove="Images\Mango.1.png" />
+    <None Remove="Images\Mango.png" />
+    <None Remove="Images\MangoShake.png" />
+    <None Remove="Images\MangoShakes.png" />
+    <None Remove="Images\Matcha.jpg" />
+    <None Remove="Images\Matcha.png" />
+    <None Remove="Images\Melon.png" />
+    <None Remove="Images\Menudo.jpg" />
+    <None Remove="Images\Mocha.png" />
+    <None Remove="Images\Season.png" />
+    <None Remove="Images\Shake.png" />
+    <None Remove="Images\Sisig.jpg" />
+    <None Remove="Images\Spanish.jpg" />
+    <None Remove="Images\Spanish.png" />
+    <None Remove="Images\Stall1.png" />
+    <None Remove="Images\Stall2.1.png" />
+    <None Remove="Images\Stall2.png" />
+    <None Remove="Images\Stall3.png" />
+    <None Remove="Images\Stall5.png" />
+    <None Remove="Images\trad.png" />
+    <None Remove="Images\traditional.png" />
+    <None Remove="Images\UbeWaffle.png" />
+    <None Remove="Images\Vanilla.jpg" />
+    <None Remove="Images\Vanilla.png" />
+    <None Remove="Images\VanillaShake.png" />
+    <None Remove="Images\Waf.png" />
+    <None Remove="Images\WhiteMocha.png" />
+    <None Remove="searchIcon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="Pages\CommonPages\TestWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\Americano.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Apple.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Avocado.2.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Banana.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Belly.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Bicol.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Bihon.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Blue.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Buko.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Buns.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\BurgerCheese.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\BurgerEgg.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Caldereta.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\Adobo.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Afritada.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Cappuccino.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Caramel.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\CCFrappe.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\CheeseWaffle.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Choco.1.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Choco.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ChocoChips.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ChocoFrappe.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ChocoShake.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ChocoWaffle.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Curry.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\deleteIcon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\DoubleCheese.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Drink.1.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Durian.1.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\EggSandwich.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Filipino.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Food.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\FoodPoster.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Fruit.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Guyabano.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\HamSandwich.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Hazelnut.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\HotCheeseWaffle.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\HotdogHam.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\HotdogSandwich.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\HotdogSpecial.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\HotdogStick.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\HotdogWaffle.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\JumboHotdog.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\loadingSpinner.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Mango.1.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\MangoShakes.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Matcha.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Melon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Menudo.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Mocha.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Season.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Shake.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Sisig.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Spanish.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Stall1.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Stall3.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Stall5.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\traditional.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\UbeWaffle.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Vanilla.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\VanillaShake.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Waf.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\WhiteMocha.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="searchIcon.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
 </Project>
