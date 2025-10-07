@@ -18,7 +18,7 @@ namespace FoodPickUpSystem
         public MainWindow()
         {
             InitializeComponent();
-            
+
 
             StallCategories = new Dictionary<string, List<string>>
             {
@@ -63,11 +63,28 @@ namespace FoodPickUpSystem
             this.WindowState = WindowState.Minimized;
         }
 
+        private void AccountToggle_Click(object sender, RoutedEventArgs e)
+        {
+            AccountPopup.IsOpen = AccountToggle.IsChecked == true;
+        }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Optional: Clear session or user data here
+
+            // Navigate to login page
+            var loginWindow = new LoginPage(); // Replace with your actual login window class
+            loginWindow.Show();
+            this.Close(); // Close current main window
+        }
+
         private void CartButton_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                MainFrame?.Navigate(new CartPage());
+                CartPage cartPage = new CartPage();
+                cartPage.Show();
+                this.Close();
             }
             catch (Exception ex)
             {
@@ -135,43 +152,43 @@ namespace FoodPickUpSystem
         {
             Stall2 stallWindow = new Stall2();
             stallWindow.Show();
-            this.Hide(); 
+            this.Hide();
         }
         private void Stall3Button_Click(object sender, RoutedEventArgs e)
         {
             Stall3 stallWindow = new Stall3();
             stallWindow.Show();
-            this.Hide(); 
+            this.Hide();
         }
         private void Stall4Button_Click(object sender, RoutedEventArgs e)
         {
             Stall4 stallWindow = new Stall4();
             stallWindow.Show();
-            this.Hide(); 
+            this.Hide();
         }
         private void Stall5Button_Click(object sender, RoutedEventArgs e)
         {
             Stall5 stallWindow = new Stall5();
             stallWindow.Show();
-            this.Hide(); 
+            this.Hide();
         }
         private void Stall6Button_Click(object sender, RoutedEventArgs e)
         {
             Stall6 stallWindow = new Stall6();
             stallWindow.Show();
-            this.Hide(); 
+            this.Hide();
         }
         private void Stall7Button_Click(object sender, RoutedEventArgs e)
         {
             Stall7 stallWindow = new Stall7();
             stallWindow.Show();
-            this.Hide(); 
+            this.Hide();
         }
         private void Stall8Button_Click(object sender, RoutedEventArgs e)
         {
             Stall8 stallWindow = new Stall8();
             stallWindow.Show();
-            this.Hide(); 
+            this.Hide();
         }
 
         private bool HasMatchingDish(string stallName, string searchText)
@@ -191,14 +208,14 @@ namespace FoodPickUpSystem
 
             var stallMap = new Dictionary<string, (Border border, Grid grid)>
     {
-                { "STALL 1", (Stall1Border, Stall1Grid) },
+                /*{ "STALL 1", (Stall1Border, Stall1Grid) },
                 { "STALL 2", (Stall2Border, Stall2Grid) },
                 { "STALL 3", (Stall3Border, Stall3Grid) },
                 { "STALL 4", (Stall4Border, Stall4Grid) },
                 { "STALL 5", (Stall5Border, Stall5Grid) },
                 { "STALL 6", (Stall6Border, Stall6Grid) },
                 { "STALL 7", (Stall7Border, Stall7Grid) },
-                { "STALL 8", (Stall8Border, Stall8Grid) }
+                { "STALL 8", (Stall8Border, Stall8Grid) }*/
     };
 
             if (filter == "All Stalls" && string.IsNullOrWhiteSpace(searchText))
@@ -224,12 +241,6 @@ namespace FoodPickUpSystem
                 }
                 return;
             }
-
-
         }
-
-
-
-
     }
 }
