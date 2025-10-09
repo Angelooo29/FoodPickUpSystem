@@ -1,0 +1,1 @@
+SELECT * FROM fps_db.items;
