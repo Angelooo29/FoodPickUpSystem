@@ -3,11 +3,11 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="ReceiptPage" WindowStyle="None" AllowsTransparency="True" Height="720" Width="960" WindowStartupLocation="CenterScreen">
 
-    <Grid Background="White">
+    <Grid Background="#FFE3E3">
         <Button Content="–" Click="MinimizeButton_Click" Margin="0,-650,-840,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
         <Button Content="X" Click="CloseButton_Click" Margin="0,-650,-890,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
 
-        <TextBlock x:Name="ThankYouText" Text="Thank You!" FontSize="48" FontWeight="Bold" Foreground="#61001B"
+        <TextBlock x:Name="ThankYouText" Text="Thank You!" FontSize="48" FontWeight="Bold" Foreground="#800000"
                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,30,0,0">
             <TextBlock.Triggers>
                 <EventTrigger RoutedEvent="Loaded">
@@ -21,8 +21,17 @@
             </TextBlock.Triggers>
         </TextBlock>
 
+        <Image Source="/Images/UMLogo.png"
+            Width="400"
+            Height="400"
+            Opacity="0.10"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            IsHitTestVisible="False"
+            Stretch="Uniform"/>
+
         <StackPanel Margin="40,120,40,40">
-            <TextBlock Text="Order Receipt" FontSize="30" FontWeight="Bold" Margin="0,0,0,20"/>
+            <TextBlock Text="Order Receipt" Foreground="#800000" FontSize="30" FontWeight="Bold" Margin="0,0,0,20"/>
 
             <TextBlock x:Name="CustomerName" FontSize="20"/>
             <TextBlock x:Name="ContactNumber" FontSize="20"/>

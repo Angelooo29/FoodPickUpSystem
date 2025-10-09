@@ -8,7 +8,7 @@ namespace FoodPickUpSystem
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-            var login = new MainWindow();
+            var login = new LoginPage();
             System.Windows.Application.Current.MainWindow = login;
             login.Show();
         }

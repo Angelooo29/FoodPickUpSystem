@@ -12,9 +12,24 @@
         <Button Content="Cart" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="480,12,0,0" VerticalAlignment="Top" Width="89" Background="{x:Null}" BorderBrush="{x:Null}" Click="Button_Click" RenderTransformOrigin="0.492,-0.206"/>
         <Button x:Name="Home" Content="Home" FontSize="14" Foreground="#FF61001B" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="386,12,0,0" VerticalAlignment="Top" Width="94" Background="{x:Null}" BorderBrush="{x:Null}" RenderTransformOrigin="-0.83,0.594" Click="Home_Click"/>
         <TextBox Background="Transparent" IsReadOnly="True" IsHitTestVisible="False" Focusable="False" HorizontalAlignment="Center" Height="24" Margin="0,122,0,0" TextWrapping="Wrap" Foreground="#800000" Text="Freshly prepared, delicious options for your convenience." VerticalAlignment="Top" Width="460" FontFamily="Segoe UI" FontSize="18" BorderBrush="{x:Null}"/>
-        <TextBox Background="Transparent" IsReadOnly="True" IsHitTestVisible="False" Focusable="False" HorizontalAlignment="Center" Height="47" FontWeight="Bold" FontSize="30" Foreground="#800000" Margin="0,75,0,0" TextWrapping="Wrap" Text="STALL 1 MENU" VerticalAlignment="Top" Width="224" FontFamily="Segoe UI" BorderBrush="{x:Null}"/>
-
-
+        <TextBox x:Name="StallTitle"
+         Background="Transparent"
+         IsReadOnly="True"
+         IsHitTestVisible="False"
+         Focusable="False"
+         HorizontalAlignment="Center"
+         Height="47"
+         FontWeight="Bold"
+         FontSize="30"
+         Foreground="#800000"
+         Margin="0,75,0,0"
+         TextWrapping="Wrap"
+         TextAlignment="Center"
+         Text="STALL 1 MENU"
+         VerticalAlignment="Top"
+         Width="400"
+         FontFamily="Segoe UI"
+         BorderBrush="{x:Null}"/>
         <Border BorderBrush="#800000" BorderThickness="1" CornerRadius="6" Width="198" Height="219" Margin="29,194,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
             <StackPanel Margin="10">
                 <Image x:Name="Image_Adobo" Source="/Images/Adobo.jpg" Width="160" Height="91" Margin="0,0,0,5" RenderTransformOrigin="0.435,0.631" Stretch="UniformToFill"/>

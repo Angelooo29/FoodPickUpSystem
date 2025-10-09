@@ -6,61 +6,95 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using FoodPickUpSystem.Pages.CommonPages;
 using FoodPickUpSystem.Pages.StallPages;
+using MySql.Data.MySqlClient;
+using FoodPickUpSystem.Pages.CommonPages.FoodPickUpSystem.Models;
 
 namespace FoodPickUpSystem
 {
     public partial class MainWindow : Window
     {
-        private List<string> FilterItems { get; set; } = new List<string> { "All Stalls", "Food", "Drinks" };
-        private Dictionary<string, List<string>> StallCategories { get; set; }
-        private Dictionary<string, List<string>> StallDishes { get; set; }
+        private Dictionary<string, List<string>> StallCategories = new()
+        {
+            { "STALL 1", new() { "Food" } },
+            { "STALL 2", new() { "Food" } },
+            { "STALL 3", new() { "Drinks" } },
+            { "STALL 4", new() { "Food" } },
+            { "STALL 5", new() { "Food" } },
+            { "STALL 6", new() { "Drinks" } },
+            { "STALL 7", new() { "Food" } },
+            { "STALL 8", new() { "Drinks" } }
+        };
+
+        private Dictionary<string, List<string>> StallDishes = new()
+        {
+            { "STALL 1", new() { "Adobo", "Menudo", "Caldereta", "Bihon", "Sisig", "Afritada", "Curry", "Bicol" } },
+            { "STALL 2", new() { "HamSandwich", "HotdogSpecial", "BurgerCheese", "HotdogStick", "EggSandwich", "HotdogHam", "BurgerEgg", "HotdogSandwich" } },
+            { "STALL 3", new() { "Caramel", "Spanish", "Matcha", "White", "Americano", "Mocha", "Hazelnut", "Vanilla" } },
+            { "STALL 4", new() { "Adobo", "Menudo", "Caldereta", "Bihon", "Sisig", "Afritada", "Curry", "Bicol" } },
+            { "STALL 5", new() { "HotdogWaffle", "CheeseWaffle", "ChocoWaffle", "UbeWaffle", "HotCheeseWaffle", "ChocoChips", "DoubleCheese", "JumboHotdog" } },
+            { "STALL 6", new() { "Blue", "Choco", "Cappuccino", "Apple", "Season", "ChocoFrappe", "CCFrappe", "VanillaShake" } },
+            { "STALL 7", new() { "Adobo", "Menudo", "Caldereta", "Bihon", "Sisig", "Afritada", "Curry", "Bicol" } },
+            { "STALL 8", new() { "Mango", "Avocado", "Guyabano", "Melon", "Buko", "Choco", "Durian", "Banana" } }
+        };
+
+        private Dictionary<string, string> StallNames = new();
 
         public MainWindow()
         {
             InitializeComponent();
-
-
-            StallCategories = new Dictionary<string, List<string>>
-            {
-                { "STALL 1", new List<string> { "Food" } },
-                { "STALL 2", new List<string> { "Food" } },
-                { "STALL 3", new List<string> { "Drinks" } },
-                { "STALL 4", new List<string> { "Food" } },
-                { "STALL 5", new List<string> { "Food" } },
-                { "STALL 6", new List<string> { "Drinks" } },
-                { "STALL 7", new List<string> { "Food" } },
-                { "STALL 8", new List<string> { "Drinks" } }
-            };
-
-            StallDishes = new Dictionary<string, List<string>>
-            {
-                { "STALL 1", new List<string> { " Adobo", "Menudo", "Caldereta","Bihon","Sisig", "Afritada", "Curry", "Bicol" } },
-                { "STALL 2", new List<string> { " HamSandwich", "HotdogSpecial", "BurgerCheese", "HotdogStick", "EggSandwich", "HotdogHam", "BurgerEgg", "HotdogSandwich" } },
-                { "STALL 3", new List<string> { " Caramel", "Spanish", "Matcha", "White", "Americano","Mocha", "Hazelnut", "Vanilla" } },
-                { "STALL 4", new List<string> { " Adobo", "Menudo", "Caldereta", "Bihon", "Sisig", "Afritada", "Curry", "Bicol" } },
-                { "STALL 5", new List<string> { " HotdogWaffle", "CheeseWaffle", "ChocoWaffle", "UbeWaffle", "HotCheeseWaffle", "ChocoChips", "DoubleCheese", "JumboHotdog" } },
-                { "STALL 6", new List<string> { " Blue", "Choco", "Cappuccino", "Apple", "Season", "ChocoFrappe", "CCFrappe", "VanillaShake" } },
-                { "STALL 7", new List<string> { " Adobo", "Menudo", "Caldereta", "Bihon", "Sisig", "Afritada", "Curry", "Bicol" } },
-                { "STALL 8", new List<string> { " Mango.1", "Avocado", "Guyabano", "Melon", "Buko", "Choco", "Durian", "Banana" } }
-            };
-
-            if (All != null)
-            {
-                //All.ItemsSource = FilterItems;
-                All.SelectedIndex = 0;
-            }
-
+            AccountName.Text = CurrentUser.FullName;
+            LoadStallNamesFromDatabase();
             UpdateStallsVisibility();
         }
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        private void LoadStallNamesFromDatabase()
         {
-            this.Close();
+            string connectionString = "server=localhost;user=root;password=lester123;database=fps_db;";
+            using var conn = new MySqlConnection(connectionString);
+            conn.Open();
+
+            string query = "SELECT stall_number, stall_name FROM Stalls";
+            using var cmd = new MySqlCommand(query, conn);
+            using var reader = cmd.ExecuteReader();
+
+            while (reader.Read())
+            {
+                string number = reader.GetInt32("stall_number").ToString();
+                string name = reader.GetString("stall_name");
+                StallNames[$"STALL {number}"] = name;
+            }
+
+            SetStallLabel(Stall1Label, "STALL 1");
+            SetStallLabel(Stall2Label, "STALL 2");
+            SetStallLabel(Stall3Label, "STALL 3");
+            SetStallLabel(Stall4Label, "STALL 4");
+            SetStallLabel(Stall5Label, "STALL 5");
+            SetStallLabel(Stall6Label, "STALL 6");
+            SetStallLabel(Stall7Label, "STALL 7");
+            SetStallLabel(Stall8Label, "STALL 8");
         }
 
-        private void MinimizeButton_Click(object sender, RoutedEventArgs e)
+        private void SetStallLabel(TextBlock label, string stallKey)
         {
-            this.WindowState = WindowState.Minimized;
+            if (label != null && StallNames.ContainsKey(stallKey))
+            {
+                label.Text = $"Stall {stallKey.Last()} : {StallNames[stallKey]}";
+            }
+        }
+
+        private void Stall1Button_Click(object sender, RoutedEventArgs e) => OpenStall(new Stall1());
+        private void Stall2Button_Click(object sender, RoutedEventArgs e) => OpenStall(new Stall2());
+        private void Stall3Button_Click(object sender, RoutedEventArgs e) => OpenStall(new Stall3());
+        private void Stall4Button_Click(object sender, RoutedEventArgs e) => OpenStall(new Stall4());
+        private void Stall5Button_Click(object sender, RoutedEventArgs e) => OpenStall(new Stall5());
+        private void Stall6Button_Click(object sender, RoutedEventArgs e) => OpenStall(new Stall6());
+        private void Stall7Button_Click(object sender, RoutedEventArgs e) => OpenStall(new Stall7());
+        private void Stall8Button_Click(object sender, RoutedEventArgs e) => OpenStall(new Stall8());
+
+        private void OpenStall(Window stallWindow)
+        {
+            stallWindow.Show();
+            this.Hide();
         }
 
         private void AccountToggle_Click(object sender, RoutedEventArgs e)
@@ -70,12 +104,9 @@ namespace FoodPickUpSystem
 
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
         {
-            // Optional: Clear session or user data here
-
-            // Navigate to login page
-            var loginWindow = new LoginPage(); // Replace with your actual login window class
+            var loginWindow = new LoginPage();
             loginWindow.Show();
-            this.Close(); // Close current main window
+            this.Close();
         }
 
         private void CartButton_Click(object sender, RoutedEventArgs e)
@@ -92,103 +123,60 @@ namespace FoodPickUpSystem
             }
         }
 
-        private void HomeButton_Click(object sender, RoutedEventArgs e)
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
+        private void MinimizeButton_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+        private void UpdateStallsVisibility()
         {
-            if (SearchTextBox != null)
+            string selectedCategory = (All?.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "All Stalls";
+            string searchText = SearchTextBox?.Text?.ToLower().Trim() ?? "";
+
+            // Ignore placeholder text
+            if (searchText.Contains("search dishes") || string.IsNullOrWhiteSpace(searchText))
+                searchText = "";
+
+            var stallButtons = new Dictionary<string, Button>
             {
-                SearchTextBox.Text = "Search dishes or beverage (e.g. adobo, chicken, drinks)";
-                SearchTextBox.Foreground = new SolidColorBrush(Colors.Gray);
-            }
+                { "STALL 1", Stall1Button },
+                { "STALL 2", Stall2Button },
+                { "STALL 3", Stall3Button },
+                { "STALL 4", Stall4Button },
+                { "STALL 5", Stall5Button },
+                { "STALL 6", Stall6Button },
+                { "STALL 7", Stall7Button },
+                { "STALL 8", Stall8Button }
+            };
 
-            if (All != null)
-                All.SelectedIndex = 0;
-
-            UpdateStallsVisibility();
-            if (MainFrame != null)
-                MainFrame.Content = null;
-        }
-
-        private void All_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            UpdateStallsVisibility();
-        }
-
-        private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            UpdateStallsVisibility();
-        }
-
-        private void SearchTextBox_GotFocus(object sender, RoutedEventArgs e)
-        {
-            if (SearchTextBox != null && SearchTextBox.Text == "Search dishes or beverage (e.g. adobo, chicken, drinks)")
+            foreach (var stall in stallButtons)
             {
-                SearchTextBox.Text = "";
-                SearchTextBox.Foreground = new SolidColorBrush(Colors.Black);
+                bool matchesCategory = true;
+                bool matchesSearch = true;
+
+                // Check category match
+                if (selectedCategory != "All Stalls")
+                {
+                    if (StallCategories.TryGetValue(stall.Key, out var categories))
+                    {
+                        matchesCategory = categories?.Contains(selectedCategory) == true;
+                    }
+                    else
+                    {
+                        matchesCategory = false;
+                    }
+                }
+
+                // Check search match
+                if (!string.IsNullOrEmpty(searchText))
+                {
+                    matchesSearch = HasMatchingDish(stall.Key, searchText);
+                }
+
+                // Apply visibility
+                if (stall.Value != null)
+                {
+                    stall.Value.Visibility = (matchesCategory && matchesSearch) ? Visibility.Visible : Visibility.Collapsed;
+                }
             }
-        }
-
-        private void SearchTextBox_LostFocus(object sender, RoutedEventArgs e)
-        {
-            if (SearchTextBox != null && string.IsNullOrWhiteSpace(SearchTextBox.Text))
-            {
-                SearchTextBox.Text = "Search dishes or beverage (e.g. adobo, chicken, drinks)";
-                SearchTextBox.Foreground = new SolidColorBrush(Colors.Gray);
-            }
-        }
-
-        private void ShowStallInfo(string stallName)
-        {
-            MessageBox.Show($"Opening menu for {stallName}. Add items to cart here!", "Stall Menu", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-
-        private void Stall1Button_Click(object sender, RoutedEventArgs e)
-        {
-            Stall1 stallWindow = new Stall1();
-            stallWindow.Show();
-            this.Hide();
-        }
-
-        private void Stall2Button_Click(object sender, RoutedEventArgs e)
-        {
-            Stall2 stallWindow = new Stall2();
-            stallWindow.Show();
-            this.Hide();
-        }
-        private void Stall3Button_Click(object sender, RoutedEventArgs e)
-        {
-            Stall3 stallWindow = new Stall3();
-            stallWindow.Show();
-            this.Hide();
-        }
-        private void Stall4Button_Click(object sender, RoutedEventArgs e)
-        {
-            Stall4 stallWindow = new Stall4();
-            stallWindow.Show();
-            this.Hide();
-        }
-        private void Stall5Button_Click(object sender, RoutedEventArgs e)
-        {
-            Stall5 stallWindow = new Stall5();
-            stallWindow.Show();
-            this.Hide();
-        }
-        private void Stall6Button_Click(object sender, RoutedEventArgs e)
-        {
-            Stall6 stallWindow = new Stall6();
-            stallWindow.Show();
-            this.Hide();
-        }
-        private void Stall7Button_Click(object sender, RoutedEventArgs e)
-        {
-            Stall7 stallWindow = new Stall7();
-            stallWindow.Show();
-            this.Hide();
-        }
-        private void Stall8Button_Click(object sender, RoutedEventArgs e)
-        {
-            Stall8 stallWindow = new Stall8();
-            stallWindow.Show();
-            this.Hide();
         }
 
         private bool HasMatchingDish(string stallName, string searchText)
@@ -197,49 +185,24 @@ namespace FoodPickUpSystem
                 && dishes.Any(d => d.Contains(searchText, StringComparison.OrdinalIgnoreCase));
         }
 
-        private void UpdateStallsVisibility()
+        private void All_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateStallsVisibility();
+        private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e) => UpdateStallsVisibility();
+
+        private void SearchTextBox_GotFocus(object sender, RoutedEventArgs e)
         {
-            string filter = (All?.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "All Stalls";
-
-            string searchText = SearchTextBox?.Text?.ToLower().Trim() ?? "";
-
-            if (searchText.Contains("search dishes", StringComparison.OrdinalIgnoreCase))
-                searchText = "";
-
-            var stallMap = new Dictionary<string, (Border border, Grid grid)>
-    {
-                /*{ "STALL 1", (Stall1Border, Stall1Grid) },
-                { "STALL 2", (Stall2Border, Stall2Grid) },
-                { "STALL 3", (Stall3Border, Stall3Grid) },
-                { "STALL 4", (Stall4Border, Stall4Grid) },
-                { "STALL 5", (Stall5Border, Stall5Grid) },
-                { "STALL 6", (Stall6Border, Stall6Grid) },
-                { "STALL 7", (Stall7Border, Stall7Grid) },
-                { "STALL 8", (Stall8Border, Stall8Grid) }*/
-    };
-
-            if (filter == "All Stalls" && string.IsNullOrWhiteSpace(searchText))
+            if (SearchTextBox.Text == "Search dishes or beverage (e.g. adobo, chicken, drinks)")
             {
-                foreach (var stall in stallMap)
-                {
-                    var border = stall.Value.border;
-                    Grid grid = null;
-                    if (border != null && VisualTreeHelper.GetChildrenCount(border) > 0)
-                    {
-                        grid = VisualTreeHelper.GetChild(border, 0) as Grid;
-                    }
+                SearchTextBox.Text = "";
+                SearchTextBox.Foreground = new SolidColorBrush(Colors.Black);
+            }
+        }
 
-                    if (grid != null)
-                    {
-                        grid.Opacity = 1.0;
-                        if (grid.Children.OfType<Button>().FirstOrDefault() is Button btn)
-                        {
-                            btn.IsEnabled = true;
-                            btn.ToolTip = null;
-                        }
-                    }
-                }
-                return;
+        private void SearchTextBox_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(SearchTextBox.Text))
+            {
+                SearchTextBox.Text = "Search dishes or beverage (e.g. adobo, chicken, drinks)";
+                SearchTextBox.Foreground = new SolidColorBrush(Colors.Gray);
             }
         }
     }

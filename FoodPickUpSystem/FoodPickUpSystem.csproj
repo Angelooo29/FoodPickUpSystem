@@ -114,6 +114,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="9.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Resource Include="Images\AccountIcon2.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>

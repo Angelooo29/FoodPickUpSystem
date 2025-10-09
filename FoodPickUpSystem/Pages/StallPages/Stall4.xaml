@@ -12,8 +12,24 @@
         <Button x:Name="Home" Content="Home" FontSize="14" Foreground="#FF61001B" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="386,12,0,0" VerticalAlignment="Top" Width="94" Background="{x:Null}" BorderBrush="{x:Null}" RenderTransformOrigin="-0.83,0.594" Click="Home_Click"/>
         <TextBox Background="Transparent" IsReadOnly="True" IsHitTestVisible="False" Focusable="False" HorizontalAlignment="Center" Height="24" Margin="0,122,0,0" TextWrapping="Wrap" Text="Freshly prepared, delicious options for your convenience." Foreground="#800000" VerticalAlignment="Top" Width="460" FontFamily="Segoe UI" FontSize="18" BorderBrush="{x:Null}"/>
 
-        <TextBox Background="Transparent" IsReadOnly="True" IsHitTestVisible="False" Focusable="False" HorizontalAlignment="Center" Height="47" FontFamily="Segoe UI" FontWeight="Bold" FontSize="30" Foreground="#800000" Margin="0,75,0,0" TextWrapping="Wrap" Text="STALL 4 MENU" VerticalAlignment="Top" Width="224" BorderBrush="{x:Null}"/>
-
+        <TextBox x:Name="StallTitle"
+         Background="Transparent"
+         IsReadOnly="True"
+         IsHitTestVisible="False"
+         Focusable="False"
+         HorizontalAlignment="Center"
+         Height="47"
+         FontWeight="Bold"
+         FontSize="30"
+         Foreground="#800000"
+         Margin="0,75,0,0"
+         TextWrapping="Wrap"
+         TextAlignment="Center"
+         Text="STALL 4 MENU"
+         VerticalAlignment="Top"
+         Width="400"
+         FontFamily="Segoe UI"
+         BorderBrush="{x:Null}"/>
 
 
         <Border BorderBrush="#800000" BorderThickness="1" CornerRadius="6" Width="198" Height="219" Margin="29,194,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">

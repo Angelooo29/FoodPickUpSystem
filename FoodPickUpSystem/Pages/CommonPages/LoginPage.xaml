@@ -5,11 +5,8 @@
     xmlns:local="clr-namespace:FoodPickUpSystem.Pages.CommonPages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="LoginPage"  WindowStyle="None" AllowsTransparency="True" Height="467" Width="596" WindowStartupLocation="CenterScreen"
+    Title="LoginPage"  Background="#af2532" WindowStyle="None" AllowsTransparency="True" Height="650" Width="596" WindowStartupLocation="CenterScreen"
 >
-
-
-
     <Window.Resources>
 
         <Style x:Key="BaseTextBox_Style" TargetType="TextBox">
@@ -42,8 +39,8 @@
             <Setter Property="FontSize" Value="14" />
             <Setter Property="Padding" Value="10,10,10,10" />
             <Setter Property="Background" Value="#E0DEDB" />
-            <Setter Property="Foreground" Value="#262322" />
-            <Setter Property="BorderBrush" Value="#61001B" />
+            <Setter Property="Foreground" Value="#af2532" />
+            <Setter Property="BorderBrush" Value="#af2532" />
             <Setter Property="BorderThickness" Value="2" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -61,13 +58,13 @@
 
         <Style x:Key="LightTextBox_Style" BasedOn="{StaticResource BaseTextBox_Style}" TargetType="TextBox">
             <Setter Property="Background" Value="#E0DEDB" />
-            <Setter Property="Foreground" Value="#262322" />
-            <Setter Property="BorderBrush" Value="#61001B" />
+            <Setter Property="Foreground" Value="#af2532" />
+            <Setter Property="BorderBrush" Value="#af2532" />
             <Setter Property="BorderThickness" Value="2" />
         </Style>
 
         <Style x:Key="DarkTextBox_Style" BasedOn="{StaticResource BaseTextBox_Style}" TargetType="TextBox">
-            <Setter Property="Background" Value="#262322" />
+            <Setter Property="Background" Value="#af2532" />
             <Setter Property="Foreground" Value="#E0DEDB" />
         </Style>
 
@@ -82,7 +79,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-                                BorderBrush="#61001B"
+                                BorderBrush="#af2532"
                                 BorderThickness="2"
                                 CornerRadius="10">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -100,93 +97,133 @@
             </DoubleAnimation>
             <DoubleAnimation BeginTime="0:0:0.1" Storyboard.TargetName="Login_TBlock" Storyboard.TargetProperty="FontSize" To="35" Duration="0:0:0.7" />
             <DoubleAnimation BeginTime="0:0:0.1" Storyboard.TargetName="SignUp_TBlock" Storyboard.TargetProperty="FontSize" To="20" Duration="0:0:0.7" />
-            <DoubleAnimation Storyboard.TargetName="Border_Translate" Storyboard.TargetProperty="Y" To="-300" Duration="0:0:0.7" />
+            <DoubleAnimation Storyboard.TargetName="Border_Translate" Storyboard.TargetProperty="Y" To="-470" Duration="0:0:0.7" />
         </Storyboard>
 
         <Storyboard x:Key="SignUpShowAnimation">
-            <DoubleAnimation Storyboard.TargetName="holder_Translate" Storyboard.TargetProperty="X" From="400" To="0" Duration="0:0:0.6">
+            <DoubleAnimation Storyboard.TargetName="holder_Translate" Storyboard.TargetProperty="X" From="420" To="0" Duration="0:0:0.6">
                 <DoubleAnimation.EasingFunction>
                     <SineEase EasingMode="EaseInOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
-            <DoubleAnimation BeginTime="0:0:0.1" Storyboard.TargetName="Login_TBlock" Storyboard.TargetProperty="FontSize" To="20" Duration="0:0:0.7" />
+            <DoubleAnimation BeginTime="0:0:0.1" Storyboard.TargetName="Login_TBlock" Storyboard.TargetProperty="FontSize" To="35" Duration="0:0:0.7" />
             <DoubleAnimation BeginTime="0:0:0.1" Storyboard.TargetName="SignUp_TBlock" Storyboard.TargetProperty="FontSize" To="35" Duration="0:0:0.7" />
             <DoubleAnimation Storyboard.TargetName="Border_Translate" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.7" />
         </Storyboard>
     </Window.Resources>
 
-    <Border CornerRadius="30" Margin="10" Width="600" Height="480" BorderBrush="Transparent" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True">
+    <Border CornerRadius="30" Margin="10" Width="600" Height="650" BorderBrush="Transparent" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True">
         <Border CornerRadius="30">
+
 
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="561*"/>
-                    <ColumnDefinition Width="37*"/>
+                    <ColumnDefinition Width="589*"/>
+                    <ColumnDefinition Width="9*"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="657" />
+                    <RowDefinition Height="170"/>
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <StackPanel Margin="0,0,0,10" Background="FloralWhite" Grid.ColumnSpan="2" >
-                    <Button Content="–" Click="MinimizeButton_Click" Margin="0,20,-500,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
-                    <Button Content="X" Click="CloseButton_Click" Margin="0,-30,-550,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
+
+                <StackPanel Margin="0,0,0,10" Background="#FFE3E3" Grid.ColumnSpan="2" Grid.RowSpan="2" >
+                    <Button Content="___" Click="MinimizeButton_Click" Margin="0,20,-500,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#af2532" FontSize="16" FontWeight="Bold"/>
+                    <Button Content="X" Click="CloseButton_Click" Margin="0,-30,-550,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#af2532" FontSize="16" FontWeight="Bold"/>
 
 
                     <TextBlock x:Name="SignUp_TBlock" Margin="0,0,0,20" HorizontalAlignment="Center" Cursor="Hand"
-                           FontFamily="Segoe UI" FontSize="35" FontWeight="Bold" Foreground="Black"
-                           MouseDown="SignUp_MouseDown" Text="Sign Up" Height="47" />
+                           FontFamily="Segoe UI" FontSize="35" FontWeight="Bold" Foreground="#af2532"
+                           MouseDown="SignUp_MouseDown" Text="Welcome to UMunch!" Height="47" />
 
-                    <StackPanel x:Name="holder" Height="326">
+                    <StackPanel x:Name="holder" Height="700">
                         <StackPanel.RenderTransform>
                             <TranslateTransform x:Name="holder_Translate" />
                         </StackPanel.RenderTransform>
 
-                        <TextBlock Text="Username" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#000" Margin="150,0,0,0" Height="18" />
+
+                        <TextBlock Text="Full Name" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#af2532" Margin="150,0,0,0" Height="18"/>
+                        <TextBox x:Name="SignUpFullName" Margin="10" Style="{StaticResource LightTextBox_Style}" Text="" />
+
+                        <TextBlock Text="Contact Number" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#af2532" Margin="150,0,0,0" Height="18"/>
+                        <TextBox x:Name="SignUpContactNumber" Margin="10" Style="{StaticResource LightTextBox_Style}" Text="" />
+
+                        <TextBlock Text="Email Address" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#af2532" Margin="150,0,0,0" Height="18"/>
+                        <TextBox x:Name="SignUpEmailAddress" Margin="10" Style="{StaticResource LightTextBox_Style}" Text="" />
+
+                        <TextBlock Text="Username" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#af2532" Margin="150,0,0,0" Height="18" />
                         <TextBox x:Name="SignUpUsername" Margin="10" Style="{StaticResource LightTextBox_Style}" Text="" />
 
-                        <TextBlock Text="Full Name" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#000" Margin="150,0,0,0" Height="18"/>
-                        <TextBox x:Name="SignUpEmail" Margin="10" Style="{StaticResource LightTextBox_Style}" Text="" />
-
                         <StackPanel Height="82">
-                            <TextBlock Text="Password" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#000" Margin="150,0,0,0" Height="18"/>
+                            <TextBlock Text="Password" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#af2532" Margin="150,0,0,0" Height="18"/>
                             <PasswordBox x:Name="SignUpPassword" Margin="10" Style="{StaticResource LightPasswordBox_Style}" />
                         </StackPanel>
-                        <Button x:Name="RegisterButton" Background="#61001B" Content="Register"
+                        <Button x:Name="RegisterButton" Background="#af2532" Content="Register"
                             Foreground="White" Style="{StaticResource RoundButton_Style}" Click="RegisterButton_Click" Height="40" />
 
-                        <TextBlock Margin="0,15,0,10" HorizontalAlignment="Center" FontFamily="Segoe UI"
-                               Foreground="White" Text="or" />
+
                     </StackPanel>
                 </StackPanel>
 
-                <Border Background="#E0DEDB" CornerRadius="90 90 0 0" Margin="-30,403,-30,-12" Grid.RowSpan="2" Grid.ColumnSpan="2">
+                <Image Source="/Images/UMLogo.png"
+                    Width="400"
+                    Height="400"
+                    Opacity="0.05"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    IsHitTestVisible="False"
+                    Stretch="Uniform" Margin="0,100,0,0"/>
+
+                <Border Background="#E0DEDB" CornerRadius="90 90 0 0" Margin="-30,567,-30,-315" Grid.ColumnSpan="2" Grid.RowSpan="3">
                     <Border.RenderTransform>
                         <TranslateTransform x:Name="Border_Translate" />
                     </Border.RenderTransform>
                     <StackPanel>
                         <TextBlock x:Name="Login_TBlock" Margin="0,10,0,20" HorizontalAlignment="Center" Cursor="Hand"
-                               FontFamily="Segoe UI" FontSize="35" FontWeight="Bold" Foreground="#262322"
+                               FontFamily="Segoe UI" FontSize="35" FontWeight="Bold" Foreground="#af2532"
                                MouseDown="Login_MouseDown" Text="Login" />
 
                         <StackPanel Grid.Row="1" Margin="1,0,0,1">
-                            <TextBlock Text="Username" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#000" Margin="150,6,10,2"/>
+                            <TextBlock Text="Username" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#af2532" Margin="150,6,10,2"/>
                             <TextBox x:Name="LoginUsername" Margin="10,0,10,10" Style="{StaticResource LightTextBox_Style}" Text="" />
                         </StackPanel>
 
                         <StackPanel Grid.Row="1" Margin="1,0,0,1">
-                            <TextBlock Text="Password" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#000" Margin="150,6,10,2"/>
-                            <PasswordBox x:Name="LoginPassword" Margin="10" Style="{StaticResource LightPasswordBox_Style}" />
+                            <TextBlock Text="Password" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#af2532" Margin="150,6,10,2"/>
+                            <Grid Margin="10">
+                                <!-- Hidden PasswordBox -->
+                                <PasswordBox x:Name="LoginPassword"
+                                     Style="{StaticResource LightPasswordBox_Style}"
+                                     PasswordChanged="LoginPassword_PasswordChanged"
+                                     Visibility="Visible" />
+
+                                <!-- Visible TextBox -->
+                                <TextBox x:Name="LoginPasswordVisible"
+                                     Style="{StaticResource LightTextBox_Style}"
+                                     TextChanged="LoginPasswordVisible_TextChanged"
+                                     Visibility="Collapsed" />
+                            </Grid>
                         </StackPanel>
 
 
-                        <CheckBox Margin="60,15" Content="Save Login Credentials" FontFamily="Segoe UI"
-                              FontWeight="Bold" Foreground="#262322" />
+                        <CheckBox x:Name="ShowPasswordCheckbox"
+                              Margin="0,15"
+                              Content="Show Password"
+                              FontFamily="Segoe UI"
+                              FontWeight="Bold"
+                              Foreground="#af2532"
+                              HorizontalAlignment="Center"
+                              Checked="ShowPasswordCheckbox_Checked"
+                              Unchecked="ShowPasswordCheckbox_Unchecked" />
 
-                        <Button x:Name="LoginButton" Margin="10" Background="#61001B" Content="Login"
+                        <Button x:Name="LoginButton" Margin="10" Background="#af2532" Content="Login"
                             Foreground="White" Style="{StaticResource RoundButton_Style}" Click="LoginButton_Click" />
                     </StackPanel>
                 </Border>
+
+
+
             </Grid>
         </Border>
     </Border>

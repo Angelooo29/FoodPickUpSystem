@@ -1,19 +1,37 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using FoodPickUpSystem.Models;
 using System.Windows;
+using FoodPickUpSystem.Models;
 using FoodPickUpSystem.Pages.CommonPages;
+using MySql.Data.MySqlClient;
 
 namespace FoodPickUpSystem.Pages.StallPages
 {
     public partial class Stall6 : Window
     {
-        public static List<CartItem> Cart = new List<CartItem>();
-
         public Stall6()
         {
             InitializeComponent();
+            LoadStallNameFromDatabase();
+        }
+
+        private void LoadStallNameFromDatabase()
+        {
+            string connectionString = "server=localhost;user=root;password=lester123;database=fps_db;";
+            using var conn = new MySqlConnection(connectionString);
+            try
+            {
+                conn.Open();
+                string query = "SELECT stall_name FROM Stalls WHERE stall_number = 6";
+                using var cmd = new MySqlCommand(query, conn);
+                var result = cmd.ExecuteScalar();
+                StallTitle.Text = result?.ToString()?.ToUpper() + " MENU" ?? "STALL 6 MENU";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading stall name: {ex.Message}", "Database Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                StallTitle.Text = "STALL 6 MENU";
+            }
         }
 
         private void AddToCart(string dishName, string priceText, string ImagePath)
@@ -59,20 +77,14 @@ namespace FoodPickUpSystem.Pages.StallPages
         private void AddCCFrappeToCart_Click(object sender, RoutedEventArgs e) => AddToCart(DishName_CCFrappe.Text, DishPrice_CCFrappe.Text, "/Images/CCFrappe.png");
         private void AddVanillaShakeToCart_Click(object sender, RoutedEventArgs e) => AddToCart(DishName_VanillaShake.Text, DishPrice_VanillaShake.Text, "/Images/VanillaShake.png");
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => this.Close();
+        private void MinimizeButton_Click(object sender, RoutedEventArgs e) => this.WindowState = WindowState.Minimized;
 
-        private void MinimizeButton_Click(object sender, RoutedEventArgs e)
-        {
-            this.WindowState = WindowState.Minimized;
-        }
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             CartPage cartPage = new CartPage();
             cartPage.Show();
-            this.Hide(); 
+            this.Hide();
         }
 
         private void Home_Click(object sender, RoutedEventArgs e)
@@ -81,6 +93,7 @@ namespace FoodPickUpSystem.Pages.StallPages
             main.Show();
             this.Close();
         }
+
         private void GoToCart_Click(object sender, RoutedEventArgs e)
         {
             CartPage cartPage = new CartPage();
@@ -88,6 +101,4 @@ namespace FoodPickUpSystem.Pages.StallPages
             this.Close();
         }
     }
-
-
 }

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Windows;
 using FoodPickUpSystem.Models;
 using FoodPickUpSystem.Pages.CommonPages;
+using MySql.Data.MySqlClient;
 
 namespace FoodPickUpSystem.Pages.StallPages
 {
@@ -11,6 +12,26 @@ namespace FoodPickUpSystem.Pages.StallPages
         public Stall2()
         {
             InitializeComponent();
+            LoadStallNameFromDatabase();
+        }
+
+        private void LoadStallNameFromDatabase()
+        {
+            string connectionString = "server=localhost;user=root;password=lester123;database=fps_db;";
+            using var conn = new MySqlConnection(connectionString);
+            try
+            {
+                conn.Open();
+                string query = "SELECT stall_name FROM Stalls WHERE stall_number = 2";
+                using var cmd = new MySqlCommand(query, conn);
+                var result = cmd.ExecuteScalar();
+                StallTitle.Text = result?.ToString()?.ToUpper() + " MENU" ?? "STALL 2 MENU";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading stall name: {ex.Message}", "Database Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                StallTitle.Text = "STALL 2 MENU";
+            }
         }
 
         private void AddToCart(string dishName, string priceText, string ImagePath)
@@ -45,8 +66,6 @@ namespace FoodPickUpSystem.Pages.StallPages
             }
 
             MessageBox.Show($"{dishName} added to cart!");
-
-
         }
 
         private void AddHamSandwichToCart_Click(object sender, RoutedEventArgs e) => AddToCart(DishName_HamSandwich.Text, DishPrice_HamSandwich.Text, "/Images/HamSandwich.png");
@@ -58,15 +77,9 @@ namespace FoodPickUpSystem.Pages.StallPages
         private void AddBurgerEggToCart_Click(object sender, RoutedEventArgs e) => AddToCart(DishName_BurgerEgg.Text, DishPrice_BurgerEgg.Text, "/Images/BurgerEgg.png");
         private void AddHotdogSandwichToCart_Click(object sender, RoutedEventArgs e) => AddToCart(DishName_HotdogSandwich.Text, DishPrice_HotdogSandwich.Text, "/Images/HotdogSandwich.png");
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => this.Close();
+        private void MinimizeButton_Click(object sender, RoutedEventArgs e) => this.WindowState = WindowState.Minimized;
 
-        private void MinimizeButton_Click(object sender, RoutedEventArgs e)
-        {
-            this.WindowState = WindowState.Minimized;
-        }
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             CartPage cartPage = new CartPage();
