@@ -15,9 +15,35 @@ namespace FoodPickUpSystem
         private Dictionary<string, List<string>> StallCategories { get; set; }
         private Dictionary<string, List<string>> StallDishes { get; set; }
 
+        private void TestDatabaseConnection()
+        {
+            try
+            {
+                using (var db = new AppDbContext())
+                {
+                    // Create database if not exists
+                    db.Database.EnsureCreated();
+
+                    // Test insert
+                    db.Students.Add(new Student { Name = "Test Student" });
+                    db.SaveChanges();
+
+                    MessageBox.Show("✅ Database connection successful! Test record added.",
+                                    "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"❌ Database connection failed:\n{ex.Message}",
+                                "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         public MainWindow()
         {
             InitializeComponent();
+
+            TestDatabaseConnection();
 
 
             StallCategories = new Dictionary<string, List<string>>
@@ -223,7 +249,7 @@ namespace FoodPickUpSystem
                 foreach (var stall in stallMap)
                 {
                     var border = stall.Value.border;
-                    Grid grid = null;
+                    Grid? grid = null;
                     if (border != null && VisualTreeHelper.GetChildrenCount(border) > 0)
                     {
                         grid = VisualTreeHelper.GetChild(border, 0) as Grid;
@@ -232,10 +258,11 @@ namespace FoodPickUpSystem
                     if (grid != null)
                     {
                         grid.Opacity = 1.0;
-                        if (grid.Children.OfType<Button>().FirstOrDefault() is Button btn)
+                        var button = grid.Children.OfType<Button>().FirstOrDefault();
+                        if (button != null)
                         {
-                            btn.IsEnabled = true;
-                            btn.ToolTip = null;
+                            button.IsEnabled = true;
+                            button.ToolTip = null;
                         }
                     }
                 }
