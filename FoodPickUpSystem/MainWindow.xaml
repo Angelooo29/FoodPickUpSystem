@@ -22,36 +22,198 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <ImageBrush x:Key="Stall1ImageBrush" ImageSource="/Images/Stall1.png" Stretch="Fill"/>
+        <ImageBrush x:Key="Stall2ImageBrush" ImageSource="/Images/Buns.jpg" Stretch="Fill"/>
+        <ImageBrush x:Key="Stall3ImageBrush" ImageSource="/Images/Stall3.png" Stretch="Fill"/>
+        <ImageBrush x:Key="Stall4ImageBrush" ImageSource="/Images/FoodPoster.png" Stretch="Fill"/>
+        <ImageBrush x:Key="Stall5ImageBrush" ImageSource="/Images/Waf.png" Stretch="Fill"/>
+        <ImageBrush x:Key="Stall6ImageBrush" ImageSource="/Images/Drink.1.png" Stretch="Fill"/>
+        <ImageBrush x:Key="Stall7ImageBrush" ImageSource="/Images/traditional.png" Stretch="Fill"/>
+        <ImageBrush x:Key="Stall8ImageBrush" ImageSource="/Images/Shake.png" Stretch="Fill"/>
+        <Style x:Key="TableImageStyle" TargetType="Image">
+            <Setter Property="Stretch" Value="Fill"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+        </Style>
     </Window.Resources>
 
 
-    <Grid Margin="0,0,0,-6">
-        <Button Content="–" Click="MinimizeButton_Click" Margin="0,-700,-900,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
-        <Button Content="X" Click="CloseButton_Click" Margin="0,-700,-960,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
+    <Grid Background="#FFE3E3" Margin="0,0,0,-6">
+        <Button Content="___" Foreground="#800000" Click="MinimizeButton_Click" Margin="0,-700,-900,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" FontWeight="Bold" FontSize="16"/>
+        <Button Content="X" Foreground="#800000" Click="CloseButton_Click" Margin="0,-700,-960,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" FontWeight="Bold" FontSize="16"/>
 
+        <!-- 
+        <Button x:Name="HomeButton" Content="Home" FontSize="14" Foreground="#800000" FontWeight="Bold" HorizontalAlignment="Left" Height="26" Margin="398,13,0,0" VerticalAlignment="Top" Width="127" Background="{x:Null}" BorderBrush="{x:Null}" Click="HomeButton_Click"/>
+        <Button x:Name="CartButton" Content="Cart" FontSize="14" Foreground="#800000" FontWeight="Bold" HorizontalAlignment="Left" Height="28" Margin="525,12,0,0" VerticalAlignment="Top" Width="113" Background="{x:Null}" BorderBrush="{x:Null}" Click="CartButton_Click"/>
+        -->
 
-        <Button x:Name="HomeButton" Content="Home" FontSize="14" Foreground="#FF61001B" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="398,13,0,0" VerticalAlignment="Top" Width="127" Background="{x:Null}" BorderBrush="{x:Null}" Click="HomeButton_Click"/>
-        <Button x:Name="CartButton" Content="Cart" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" Height="28" Margin="525,12,0,0" VerticalAlignment="Top" Width="113" Background="{x:Null}" BorderBrush="{x:Null}" Click="CartButton_Click"/>
+        <TextBlock Foreground="#800000" HorizontalAlignment="Center" Height="36" Margin="0,20,0,0" TextWrapping="Wrap" Text="The University of Mindanao - Cafeteria Pickup System" VerticalAlignment="Top" Width="500" FontFamily="Montserrat" FontSize="15" FontWeight="Bold" TextAlignment="Center"/>
 
-        <TextBlock HorizontalAlignment="Center" Height="36" Margin="0,69,0,0" TextWrapping="Wrap" Text="Welcome to UMunch!" VerticalAlignment="Top" Width="316" FontFamily="Montserrat" FontSize="30" FontWeight="Bold" TextAlignment="Center"/>
+        <TextBlock Foreground="#800000" HorizontalAlignment="Center" Height="36" Margin="0,69,0,0" TextWrapping="Wrap" Text="Welcome to UMunch!" VerticalAlignment="Top" Width="316" FontFamily="Montserrat" FontSize="30" FontWeight="Bold" TextAlignment="Center"/>
 
-        <Border BorderBrush="#FF61001B" BorderThickness="5" HorizontalAlignment="Center" Height="583" Margin="0,122,0,0" VerticalAlignment="Top" Width="940" CornerRadius="20,20,20,20">
+        <ToggleButton x:Name="AccountToggle"
+              HorizontalAlignment="Left"
+              VerticalAlignment="Top"
+              Margin="82,70,0,0"
+              Background="Transparent"
+              BorderThickness="0"
+              Width="160"
+              Height="40"
+              Click="AccountToggle_Click">
+            <StackPanel Orientation="Horizontal" Background="#FFE3E3">
+                <Image Source="pack://application:,,,/Images/AccountIcon2.png"
+               Width="30"
+               Height="30"
+               Stretch="Uniform"
+               Margin="0,0,10,0"/>
+                <TextBlock Text="Hello, Lester"
+                   FontFamily="Segoe UI"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Foreground="#800000"
+                   VerticalAlignment="Center"/>
+            </StackPanel>
+            </ToggleButton>
 
-            <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Background="White" BorderThickness="0" Margin="5,5,5,5" />
+            <!-- Popup Menu -->
+            <Popup x:Name="AccountPopup"
+                   PlacementTarget="{Binding ElementName=AccountToggle}"
+                   Placement="Bottom"
+                   StaysOpen="False"
+                   AllowsTransparency="True"
+                   PopupAnimation="Fade">
+                <Border Background="White"
+                        BorderBrush="#800000"
+                        BorderThickness="2"
+                        CornerRadius="5"
+                        Padding="5"
+                        Width="120">
+                    <StackPanel>
+                        <Button Content="Log Out"
+                            Background="Transparent"
+                            Foreground="#800000"
+                            FontWeight="Bold"
+                            BorderThickness="0"
+                            HorizontalAlignment="Left"
+                            Click="LogoutButton_Click"/>
+                    </StackPanel>
+                </Border>
+            </Popup>
+
+        <Button x:Name="CartIconButton"
+            Width="100"
+            Height="40"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Margin="80,70,80,0"
+            Background="Transparent"
+            BorderThickness="0"
+            Click="CartButton_Click"
+            ToolTip="View Cart">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <!-- Cart Text -->
+                <TextBlock Text="Cart"
+                   FontFamily="Segoe UI"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Foreground="#800000"
+                   VerticalAlignment="Center"
+                   Margin="0,0,8,0"/>
+
+                <!-- Cart Icon -->
+                <Image Source="pack://application:,,,/Images/CartIcon.png"
+               Width="24"
+               Height="24"
+               Stretch="Uniform"/>
+            </StackPanel>
+        </Button>
+
+        <Border BorderBrush="#800000" BorderThickness="5" HorizontalAlignment="Center" Height="583" Margin="0,122,0,0" VerticalAlignment="Top" Width="940" CornerRadius="20,20,20,20">
+
+            <Frame x:Name="MainFrame" Background="Transparent" NavigationUIVisibility="Hidden" BorderThickness="0" Margin="5,5,5,5" />
         </Border>
 
-        <Border BorderBrush="#FFC7C5C5" BorderThickness="1" HorizontalAlignment="Center" Height="47" VerticalAlignment="Top" Width="1030" CornerRadius="10,10,10,10" RenderTransformOrigin="0.449,0.491" Margin="0,5,0,0"/>
+        <Image Source="/Images/UMLogo.png"
+            Width="400"
+            Height="400"
+            Opacity="0.10"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            IsHitTestVisible="False"
+            Stretch="Uniform"/>
 
-        <Border CornerRadius="7" BorderBrush="#61001B" BorderThickness="3" Margin="82,145,788,0" Background="#E0DEDB" Height="51" VerticalAlignment="Top" ClipToBounds="True">
-            <ComboBox x:Name="All" Background="White" BorderThickness="0" IsEditable="False" SelectionChanged="All_SelectionChanged" Margin="1,2,1,3" BorderBrush="Transparent" FontSize="15">
-            <ComboBoxItem Content="All Stalls" />
-            <ComboBoxItem Content="Food" />
-            <ComboBoxItem Content="Drinks" />
+        <Grid x:Name="TableGrid"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Width="400"
+              Height="350"
+              Margin="0,0,0,40">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="0.3*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="0.2*"/>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="0.2*"/>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="1*"/>
+                    </Grid.RowDefinitions>
+
+
+                        <Image Grid.Row="0" Grid.Column="0" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="0" Grid.Column="1" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="0" Grid.Column="3" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="0" Grid.Column="4" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+
+                        <Image Grid.Row="1" Grid.Column="0" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="1" Grid.Column="1" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="1" Grid.Column="3" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="1" Grid.Column="4" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+
+                        <Image Grid.Row="3" Grid.Column="0" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="3" Grid.Column="1" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="3" Grid.Column="3" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="3" Grid.Column="4" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+
+                        <Image Grid.Row="4" Grid.Column="0" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="4" Grid.Column="1" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="4" Grid.Column="3" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="4" Grid.Column="4" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+
+                        <Image Grid.Row="6" Grid.Column="0" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="6" Grid.Column="1" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="6" Grid.Column="3" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="6" Grid.Column="4" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+
+                        <Image Grid.Row="7" Grid.Column="0" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="7" Grid.Column="1" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="7" Grid.Column="3" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+                        <Image Grid.Row="7" Grid.Column="4" Source="pack://application:,,,/Images/Tables.png" Style="{StaticResource TableImageStyle}"/>
+        </Grid>
+
+        
+
+        <Border BorderBrush="#800000" BorderThickness="1" HorizontalAlignment="Center" Height="47" VerticalAlignment="Top" Width="1030" CornerRadius="10,10,10,10" RenderTransformOrigin="0.449,0.491" Margin="0,5,0,0"/>
+        
+        <Border CornerRadius="7" Height="35" BorderBrush="#800000" BorderThickness="3" Margin="82,145,788,0" Background="#E0DEDB" VerticalAlignment="Top" ClipToBounds="True">
+            <ComboBox x:Name="All" Height="35" Foreground="#800000" FontFamily="Segoe UI" Background="White" BorderThickness="0" IsEditable="False" SelectionChanged="All_SelectionChanged" Margin="1,2,1,3" BorderBrush="Transparent" FontSize="15">
+                <ComboBoxItem Content="All Stalls" />
+                <ComboBoxItem Content="Food" />
+                <ComboBoxItem Content="Drinks" />
             </ComboBox>
 
         </Border>
 
-        <Border CornerRadius="10" BorderBrush="#61001B" BorderThickness="3,3,3,3" Margin="616,145,82,0" Background="White" Height="51" VerticalAlignment="Top" ClipToBounds="True">
+        <Border CornerRadius="10" BorderBrush="#800000" BorderThickness="3,3,3,3" Margin="616,145,82,0" Background="White" Height="35" VerticalAlignment="Top" ClipToBounds="True">
             <Grid Background="Transparent" Margin="3,0,31,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="40*"/>
@@ -62,71 +224,297 @@
        Width="18" Height="16" VerticalAlignment="Center"
        HorizontalAlignment="Left" Margin="8,0,0,0" Stretch="UniformToFill" />
 
-                <TextBox x:Name="SearchTextBox" IsReadOnly="False" Margin="30,0,-28,0" 
+                <TextBox x:Name="SearchTextBox" FontFamily="Segoe UI" 
+                         Height="35" IsReadOnly="False" Margin="30,5,-28,0" 
                          Text="Search dishes or beverage (e.g. adobo, chicken, drinks)"
-                         FontSize="15" TextChanged="SearchTextBox_TextChanged" 
-                         Background="Transparent" BorderThickness="0" Padding="5,0" BorderBrush="{x:Null}" 
-                         Height="22" VerticalAlignment="Center" Grid.ColumnSpan="2" Foreground="Gray"
+                         FontSize="16" TextChanged="SearchTextBox_TextChanged" 
+                         Background="Transparent" BorderThickness="0" Padding="5,3" BorderBrush="{x:Null}" 
+                         VerticalAlignment="Center" Grid.ColumnSpan="2" Foreground="Gray"
                          GotFocus="SearchTextBox_GotFocus" LostFocus="SearchTextBox_LostFocus"/>
             </Grid>
         </Border>
 
-        <Border x:Name="Stall1Border" CornerRadius="10" BorderBrush="#61001B" BorderThickness="2" Width="180" Height="130" Margin="32,190,738,347">
-            <Grid x:Name="Stall1Grid">
-                <Image Source="/Images/Stall1.png" ClipToBounds="True" Stretch="Fill" IsHitTestVisible="False"/>
-                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 1" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="Black" Padding="13,95,13,0" Margin="3,10,3,-22" Click="Stall1Button_Click" />
-            </Grid>
-        </Border>
+        <!-- Stall 1 Image -->
+        <Button x:Name="Stall1Button"
+        Click="Stall1Button_Click"
+        Style="{StaticResource StallButtonStyle}"
+        Width="180"
+        Height="150"
+        Margin="32,200,738,347"
+        Background="Transparent"
+        BorderThickness="0">
 
+            <StackPanel>
+                <Border x:Name="Stall1Border" CornerRadius="10"
+                BorderBrush="#800000"
+                BorderThickness="2"
+                Width="180"
+                Height="120"
+                ClipToBounds="True"
+                Background="{StaticResource Stall1ImageBrush}"/>
 
-        <Border x:Name="Stall2Border" CornerRadius="10" BorderBrush="#61001B" BorderThickness="2" Width="180" Height="130" Margin="32,345,738,196">
+                <TextBlock Text="STALL 1"
+                   FontFamily="Segoe UI"
+                   FontWeight="Bold"
+                   FontSize="20"
+                   Foreground="#800000"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,0"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Stall 2 Image -->
+        <Button x:Name="Stall2Button"
+        Click="Stall2Button_Click"
+        Style="{StaticResource StallButtonStyle}"
+        Width="180"
+        Height="150"        
+        Margin="32,380,738,210"
+        Background="Transparent"
+        BorderThickness="0">
+
+            <StackPanel>
+                <Border x:Name="Stall2Border" CornerRadius="10"
+                BorderBrush="#800000"
+                BorderThickness="2"
+                Width="180"
+                Height="120"
+                ClipToBounds="True"
+                Background="{StaticResource Stall2ImageBrush}"/>
+
+                <TextBlock Text="STALL 2"
+                   FontFamily="Segoe UI"
+                   FontWeight="Bold"
+                   FontSize="20"
+                   Foreground="#800000"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,0"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Stall 3 Image -->
+        <Button x:Name="Stall3Button"
+        Click="Stall3Button_Click"
+        Style="{StaticResource StallButtonStyle}"
+        Width="180"
+        Height="150"        
+        Margin="32,530,738,48"
+        Background="Transparent"
+        BorderThickness="0">
+
+            <StackPanel>
+                <Border x:Name="Stall3Border" CornerRadius="10"
+                BorderBrush="#800000"
+                BorderThickness="2"
+                Width="180"
+                Height="120"
+                ClipToBounds="True"
+                Background="{StaticResource Stall3ImageBrush}"/>
+
+                <TextBlock Text="STALL 3"
+                   FontFamily="Segoe UI"
+                   FontWeight="Bold"
+                   FontSize="20"
+                   Foreground="#800000"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,0"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Stall 4 Image -->
+        <Button x:Name="Stall4Button"
+        Click="Stall4Button_Click"
+        Style="{StaticResource StallButtonStyle}"
+        Width="180"
+        Height="150"        
+        Margin="250,530,540,48"
+        Background="Transparent"
+        BorderThickness="0">
+
+            <StackPanel>
+                <Border x:Name="Stall4Border" CornerRadius="10"
+                BorderBrush="#800000"
+                BorderThickness="2"
+                Width="180"
+                Height="120"
+                ClipToBounds="True"
+                Background="{StaticResource Stall4ImageBrush}"/>
+
+                <TextBlock Text="STALL 4"
+                   FontFamily="Segoe UI"
+                   FontWeight="Bold"
+                   FontSize="20"
+                   Foreground="#800000"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,0"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Stall 5 Image -->
+        <Button x:Name="Stall5Button"
+        Click="Stall5Button_Click"
+        Style="{StaticResource StallButtonStyle}"
+        Width="180"
+        Height="150"        
+        Margin="490,530,200,48"
+        Background="Transparent"
+        BorderThickness="0">
+
+            <StackPanel>
+                <Border x:Name="Stall5Border" CornerRadius="10"
+                BorderBrush="#800000"
+                BorderThickness="2"
+                Width="180"
+                Height="120"
+                ClipToBounds="True"
+                Background="{StaticResource Stall5ImageBrush}"/>
+
+                <TextBlock Text="STALL 5"
+                    FontFamily="Segoe UI"
+                    FontWeight="Bold"
+                    FontSize="20"
+                    Foreground="#800000"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,0"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Stall 6 Image -->
+        <Button x:Name="Stall6Button"
+        Click="Stall6Button_Click"
+        Style="{StaticResource StallButtonStyle}"
+        Width="180"
+        Height="150"        
+        Margin="788,530,82,48"
+        Background="Transparent"
+        BorderThickness="0">
+
+            <StackPanel>
+                <Border x:Name="Stall6Border" CornerRadius="10"
+                BorderBrush="#800000"
+                BorderThickness="2"
+                Width="180"
+                Height="120"
+                ClipToBounds="True"
+                Background="{StaticResource Stall6ImageBrush}"/>
+
+                <TextBlock Text="STALL 6"
+                    FontFamily="Segoe UI"
+                    FontWeight="Bold"
+                    FontSize="20"
+                    Foreground="#800000"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,0"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Stall 7 Image -->
+        <Button x:Name="Stall7Button"
+        Click="Stall7Button_Click"
+        Style="{StaticResource StallButtonStyle}"
+        Width="180"
+        Height="150"        
+        Margin="788,380,82,210"
+        Background="Transparent"
+        BorderThickness="0">
+
+            <StackPanel>
+                <Border x:Name="Stall7Border" CornerRadius="10"
+                BorderBrush="#800000"
+                BorderThickness="2"
+                Width="180"
+                Height="120"
+                ClipToBounds="True"
+                Background="{StaticResource Stall7ImageBrush}"/>
+
+                <TextBlock Text="STALL 7"
+                    FontFamily="Segoe UI"
+                    FontWeight="Bold"
+                    FontSize="20"
+                    Foreground="#800000"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,0"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Stall 8 Image -->
+        <Button x:Name="Stall8Button"
+        Click="Stall8Button_Click"
+        Style="{StaticResource StallButtonStyle}"
+        Width="180"
+        Height="150"        
+        Margin="788,200,82,347"
+        Background="Transparent"
+        BorderThickness="0">
+
+            <StackPanel>
+                <Border x:Name="Stall8Border" CornerRadius="10"
+                BorderBrush="#800000"
+                BorderThickness="2"
+                Width="180"
+                Height="120"
+                ClipToBounds="True"
+                Background="{StaticResource Stall8ImageBrush}"/>
+
+                <TextBlock Text="STALL 8"
+                    FontFamily="Segoe UI"
+                    FontWeight="Bold"
+                    FontSize="20"
+                    Foreground="#800000"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,0"/>
+            </StackPanel>
+        </Button>
+
+        <!--
+        <Border x:Name="Stall2Border" CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Width="180" Height="130" Margin="32,345,738,196">
             <Grid x:Name="Stall2Grid">
                 <Image Source="/Images/Buns.jpg" ClipToBounds="True" Stretch="Fill" IsHitTestVisible="False"/>
-                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 2" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="Black" Padding="13,95,13,0" Margin="3,10,3,-22" Click="Stall2Button_Click" />
+                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 2" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="#800000" Padding="13,95,13,0" Margin="3,12,3,-22" Click="Stall2Button_Click" />
             </Grid>
-        </Border>
+        </Border> 
 
-        <Border x:Name="Stall3Border" CornerRadius="10" BorderBrush="#61001B" BorderThickness="2" Width="180" Height="130" Margin="32,512,738,48">
+        <Border x:Name="Stall3Border" CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Width="180" Height="120" Margin="32,512,738,48">
             <Grid x:Name="Stall3Grid">
-                <Image Source="/Images/Stall3.png" ClipToBounds="True" Stretch="Fill" IsHitTestVisible="False"/>
-                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 3" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="Black" Padding="13,95,13,0" Margin="3,10,3,-22" Click="Stall3Button_Click" />
+                <Image Source="/Images/Stall3.png" ClipToBounds="True" Stretch="Fill" IsHitTestVisible="False" Grid.ColumnSpan="2"/>
+                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 3" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="#800000" Padding="13,95,13,0" Margin="3,12,3,-22" Click="Stall3Button_Click" Grid.ColumnSpan="2" />
             </Grid>
-        </Border>
+        </Border> 
 
-        <Border x:Name="Stall4Border" CornerRadius="10" BorderBrush="#61001B" BorderThickness="2" Width="180" Height="130" Margin="229,512,541,48">
+        <Border x:Name="Stall4Border" CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Width="180" Height="130" Margin="229,512,541,48">
             <Grid x:Name="Stall4Grid">
                 <Image Source="/Images/FoodPoster.png" ClipToBounds="True" Stretch="Fill" IsHitTestVisible="False"/>
-                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 4" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="Black" Padding="13,95,13,0" Margin="3,10,3,-22" Click="Stall4Button_Click" />
+                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 4" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="#800000" Padding="13,95,13,0" Margin="3,12,3,-22" Click="Stall4Button_Click" />
             </Grid>
-        </Border>
+        </Border> 
 
-        <Border x:Name="Stall5Border" CornerRadius="10" BorderBrush="#61001B" BorderThickness="2" Width="180" Height="130" Margin="532,512,238,48">
+        <Border x:Name="Stall5Border" CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Width="180" Height="130" Margin="532,512,238,48">
             <Grid x:Name="Stall5Grid">
                 <Image Source="/Images/Waf.png" ClipToBounds="True" Stretch="Fill" IsHitTestVisible="False"/>
-                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 5" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="Black" Padding="13,95,13,0" Margin="3,10,3,-22" Click="Stall5Button_Click" />
+                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 5" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="#800000" Padding="13,95,13,0" Margin="3,12,3,-22" Click="Stall5Button_Click" />
             </Grid>
-        </Border>
+        </Border> 
 
-        <Border x:Name="Stall6Border" CornerRadius="10" BorderBrush="#61001B" BorderThickness="2" Width="180" Height="130" Margin="738,512,32,48">
+        <Border x:Name="Stall6Border" CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Width="180" Height="130" Margin="738,512,32,48">
             <Grid x:Name="Stall6Grid">
                 <Image Source="/Images/Drink.1.png" ClipToBounds="True" Stretch="Fill" IsHitTestVisible="False"/>
-                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 6" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="Black" Padding="13,95,13,0" Margin="3,10,3,-22" Click="Stall6Button_Click" />
+                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 6" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="#800000" Padding="13,95,13,0" Margin="3,12,3,-22" Click="Stall6Button_Click" />
             </Grid>
-        </Border>
+        </Border> 
 
-        <Border x:Name="Stall7Border" CornerRadius="10" BorderBrush="#61001B" BorderThickness="2" Width="180" Height="130" Margin="738,345,32,196">
+        <Border x:Name="Stall7Border" CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Width="180" Height="130" Margin="738,345,32,196">
             <Grid x:Name="Stall7Grid">
                 <Image Source="/Images/traditional.png" ClipToBounds="True" Stretch="Fill" IsHitTestVisible="False"/>
-                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 7" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="Black" Padding="13,95,13,0" Margin="3,10,3,-22" Click="Stall7Button_Click" />
+                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 7" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="#800000" Padding="13,95,13,0" Margin="3,12,3,-22" Click="Stall7Button_Click" />
             </Grid>
-        </Border>
+        </Border> 
 
-        <Border x:Name="Stall8Border" CornerRadius="10" BorderBrush="#61001B" BorderThickness="2" Width="180" Height="130" Margin="738,190,32,355">
+        <Border x:Name="Stall8Border" CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Width="180" Height="130" Margin="738,190,32,355">
             <Grid x:Name="Stall8Grid">
                 <Image Source="/Images/Shake.png" ClipToBounds="True" Stretch="Fill" IsHitTestVisible="False"/>
-                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 8" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="Black" Padding="13,95,13,0" Margin="3,10,3,-22" Click="Stall8Button_Click" />
+                <Button Content="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;STALL 8" Style="{StaticResource StallButtonStyle}" Background="Transparent" BorderThickness="0" FontFamily="Segoe UI" FontWeight="Bold" FontSize="21" Foreground="#800000" Padding="13,95,13,0" Margin="3,12,3,-22" Click="Stall8Button_Click" />
             </Grid>
-        </Border>
+        </Border> -->
 
     </Grid>
 </Window>
