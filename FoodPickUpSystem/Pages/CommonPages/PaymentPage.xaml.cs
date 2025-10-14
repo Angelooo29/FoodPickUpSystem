@@ -71,11 +71,12 @@ namespace FoodPickUpSystem.Pages.CommonPages
             await Task.Delay(2000);
 
             decimal total = CartStorage.Cart.Sum(item => item.Price * item.Quantity);
+            var purchasedItems = CartStorage.Cart.ToList();
 
             LoadingSpinner.Visibility = Visibility.Collapsed;
             CartStorage.Cart.Clear();
 
-            ReceiptPage receipt = new ReceiptPage(name, contact, method, total);
+            ReceiptPage receipt = new ReceiptPage(name, contact, method, total, purchasedItems);
             receipt.Show();
             this.Close();
         }

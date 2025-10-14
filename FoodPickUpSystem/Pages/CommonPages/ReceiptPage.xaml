@@ -4,10 +4,10 @@
         Title="ReceiptPage" WindowStyle="None" AllowsTransparency="True" Height="720" Width="960" WindowStartupLocation="CenterScreen">
 
     <Grid Background="#FFE3E3">
-        <Button Content="–" Click="MinimizeButton_Click" Margin="0,-650,-840,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
-        <Button Content="X" Click="CloseButton_Click" Margin="0,-650,-890,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="SemiBold"/>
+        <Button Content="___" Click="MinimizeButton_Click" Margin="0,-650,-840,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="Bold"/>
+        <Button Content="X" Click="CloseButton_Click" Margin="0,-650,-890,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="Bold"/>
 
-        <TextBlock x:Name="ThankYouText" Text="Thank You!" FontSize="48" FontWeight="Bold" Foreground="#800000"
+        <TextBlock x:Name="ThankYouText" Text="Thank You!" FontSize="48" FontWeight="Bold" Foreground="#af2532"
                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,30,0,0">
             <TextBlock.Triggers>
                 <EventTrigger RoutedEvent="Loaded">
@@ -31,26 +31,33 @@
             Stretch="Uniform"/>
 
         <StackPanel Margin="40,120,40,40">
-            <TextBlock Text="Order Receipt" Foreground="#800000" FontSize="30" FontWeight="Bold" Margin="0,0,0,20"/>
+            <TextBlock Text="Order Receipt" Foreground="#af2532" FontSize="30" FontWeight="Bold" Margin="0,0,0,20"/>
 
-            <TextBlock x:Name="CustomerName" FontSize="20"/>
-            <TextBlock x:Name="ContactNumber" FontSize="20"/>
-            <TextBlock x:Name="PaymentMethodLabel" FontSize="20"/>
-            <TextBlock x:Name="DateLabel" FontSize="16" Margin="0,0,0,20"/>
+            <TextBlock x:Name="CustomerName" Foreground="#af2532" Text="Customer Name" FontWeight="Bold" FontSize="20"/>
+            <TextBlock x:Name="ContactNumber" Foreground="#af2532" Text="Contact Number" FontWeight="Bold" FontSize="20"/>
+            <TextBlock x:Name="PaymentMethodLabel" Foreground="#af2532" Text="Payment Method" FontWeight="Bold" FontSize="20"/>
+            <TextBlock x:Name="DateLabel" Foreground="#af2532" Text="Date" FontWeight="Bold" FontSize="20" Margin="0,0,0,20"/>
 
             <ItemsControl x:Name="ReceiptItems">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal" Margin="0,5">
-                            <TextBlock Text="{Binding Name}" Width="150"/>
-                            <TextBlock Text="{Binding Quantity}" Width="50"/>
-                            <TextBlock Text="{Binding Price, StringFormat='₱{0:F2}'}" Width="100"/>
+                            <TextBlock Text="{Binding Name}" Width="250" Foreground="#af2532" FontWeight="Bold" FontSize="20"/>
+                            <TextBlock Text="{Binding Quantity}" Width="50" Foreground="#af2532" FontWeight="Bold" FontSize="20"/>
+                            <TextBlock Text="{Binding Price, StringFormat='₱{0:F2}'}" Width="100" Foreground="#af2532" FontWeight="Bold" FontSize="20"/>
                         </StackPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <TextBlock x:Name="TotalLabel" FontSize="30" FontWeight="Bold" Margin="0,20,0,0"/>
+            <TextBlock x:Name="TotalLabel" Foreground="#af2532" Text="Total" FontSize="30" FontWeight="Bold" Margin="0,20,0,0"/>
+
+            <Border CornerRadius="10" BorderBrush="#af2532" BorderThickness="2" Background="#af2532" Margin="0,60,700,0">
+                <Button Content="Back to Home" Click="BackToHome_Click"
+                    FontSize="20" FontWeight="SemiBold" Foreground="#FFFFFF"
+                    Background="#af2532" BorderThickness="0" Height="40" VerticalAlignment="Center" Margin="0,0,0,0"/>
+            </Border>
+
         </StackPanel>
     </Grid>
 </Window>

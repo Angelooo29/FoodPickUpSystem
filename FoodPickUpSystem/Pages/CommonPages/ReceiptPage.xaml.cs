@@ -7,7 +7,7 @@ namespace FoodPickUpSystem.Pages.CommonPages
 {
     public partial class ReceiptPage : Window
     {
-        public ReceiptPage(string customerName, string contact, string method, decimal total)
+        public ReceiptPage(string customerName, string contact, string method, decimal total, List<CartItem> purchasedItems)
         {
             InitializeComponent();
 
@@ -16,7 +16,7 @@ namespace FoodPickUpSystem.Pages.CommonPages
             PaymentMethodLabel.Text = $"Payment Method: {method}";
             DateLabel.Text = $"Date: {DateTime.Now:yyyy-MM-dd hh:mm tt}";
 
-            ReceiptItems.ItemsSource = CartStorage.Cart.ToList();
+            ReceiptItems.ItemsSource = purchasedItems;
             TotalLabel.Text = $"Total: ₱{total:F2}";
         }
 
@@ -28,6 +28,13 @@ namespace FoodPickUpSystem.Pages.CommonPages
         private void MinimizeButton_Click(object sender, RoutedEventArgs e)
         {
             this.WindowState = WindowState.Minimized;
+        }
+
+        private void BackToHome_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow main = new MainWindow();
+            main.Show();
+            this.Close();
         }
 
     }

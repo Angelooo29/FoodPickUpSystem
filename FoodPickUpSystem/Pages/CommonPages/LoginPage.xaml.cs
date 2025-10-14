@@ -203,6 +203,30 @@ namespace FoodPickUpSystem.Pages.CommonPages
             }
         }
 
+        private void LoginUsername_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                LoginButton_Click(sender, e);
+            }
+        }
+
+        private void LoginPassword_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                LoginButton_Click(sender, e);
+            }
+        }
+
+        private void LoginPasswordVisible_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                LoginButton_Click(sender, e);
+            }
+        }
+
 
         private void TextBox_GotFocus(object sender, RoutedEventArgs e)
         {

@@ -186,7 +186,7 @@
 
                         <StackPanel Grid.Row="1" Margin="1,0,0,1">
                             <TextBlock Text="Username" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#af2532" Margin="150,6,10,2"/>
-                            <TextBox x:Name="LoginUsername" Margin="10,0,10,10" Style="{StaticResource LightTextBox_Style}" Text="" />
+                            <TextBox x:Name="LoginUsername" KeyDown="LoginUsername_KeyDown" Margin="10,0,10,10" Style="{StaticResource LightTextBox_Style}" Text="" />
                         </StackPanel>
 
                         <StackPanel Grid.Row="1" Margin="1,0,0,1">
@@ -194,12 +194,14 @@
                             <Grid Margin="10">
                                 <!-- Hidden PasswordBox -->
                                 <PasswordBox x:Name="LoginPassword"
+                                     KeyDown="LoginPassword_KeyDown"
                                      Style="{StaticResource LightPasswordBox_Style}"
                                      PasswordChanged="LoginPassword_PasswordChanged"
                                      Visibility="Visible" />
 
                                 <!-- Visible TextBox -->
                                 <TextBox x:Name="LoginPasswordVisible"
+                                     KeyDown="LoginPasswordVisible_KeyDown"
                                      Style="{StaticResource LightTextBox_Style}"
                                      TextChanged="LoginPasswordVisible_TextChanged"
                                      Visibility="Collapsed" />
