@@ -2,14 +2,46 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Stall 6"  WindowStyle="None" AllowsTransparency="True" Height="720" Width="960" WindowStartupLocation="CenterScreen">
+
+
+    <Window.Resources>
+
+        <Style x:Key="RoundButton_Style" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="#af2532" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                Background="{TemplateBinding Background}"
+                BorderThickness="2"
+                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#de3c3c" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
     <Grid Background="#FFE3E3">
 
         <Border BorderBrush="#800000" BorderThickness="1" HorizontalAlignment="Center" Height="51" VerticalAlignment="Top" Width="940" CornerRadius="10,10,10,10" RenderTransformOrigin="0.449,0.491" Margin="0,5,0,0"/>
         <Button Content="___" Click="MinimizeButton_Click" Margin="0,-665,-840,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#800000" FontSize="16" FontWeight="Bold"/>
         <Button Content="X" Click="CloseButton_Click" Margin="0,-665,-890,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#800000" FontSize="16" FontWeight="Bold"/>
 
-        <Button Content="Cart" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="480,12,0,0" VerticalAlignment="Top" Width="89" Background="{x:Null}" BorderBrush="{x:Null}" Click="Button_Click" RenderTransformOrigin="0.492,-0.206"/>
-        <Button x:Name="Home" Content="Home" FontSize="14" Foreground="#FF61001B" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="386,12,0,0" VerticalAlignment="Top" Width="94" Background="{x:Null}" BorderBrush="{x:Null}" RenderTransformOrigin="-0.83,0.594" Click="Home_Click"/>
+        <TextBlock Foreground="#800000" HorizontalAlignment="Center" Height="36" Margin="0,20,0,0" TextWrapping="Wrap" Text="University of Mindanao - Cafeteria Pickup System" VerticalAlignment="Top" Width="500" FontFamily="Montserrat" FontSize="15" FontWeight="Bold" TextAlignment="Center"/>
+
         <TextBox Background="Transparent" IsReadOnly="True" IsHitTestVisible="False" Focusable="False" HorizontalAlignment="Center" Height="24" Margin="0,122,0,0" TextWrapping="Wrap" Text="Freshly prepared, delicious options for your convenience." Foreground="#800000" VerticalAlignment="Top" Width="460" FontFamily="Segoe UI" FontSize="18" BorderBrush="{x:Null}"/>
 
         <TextBox x:Name="StallTitle"
@@ -167,10 +199,16 @@
             </StackPanel>
         </Border>
 
-        <Border CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Background="#800000" Margin="715,665,34,10">
-            <Button Content="Go to Cart->" Click="GoToCart_Click"
-            FontSize="20" FontWeight="SemiBold" Foreground="White"
-            Background="Transparent" BorderThickness="0" Height="48" VerticalAlignment="Center" Margin="-2,0,-2,0"/>
+        <Border CornerRadius="10"  BorderBrush="#800000" BorderThickness="2" Background="#800000" Margin="776,665,34,10">
+            <Button Content="View your Cart" Style="{StaticResource RoundButton_Style}" Click="ViewYourCart_Click"
+    FontSize="16" FontWeight="Bold" Foreground="White"
+    Background="Transparent" BorderThickness="0" Height="48" VerticalAlignment="Center" Margin="-2,0,-2,0"/>
+        </Border>
+
+        <Border CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Background="Transparent" Margin="29,665,781,10">
+            <Button Content="Back to Menu" Click="BackToMenu_Click" Style="{StaticResource RoundButton_Style}"
+    FontSize="16" FontWeight="Bold" Foreground="#800000"
+    Background="Transparent" BorderThickness="0" Height="48" VerticalAlignment="Center" Margin="-2,0,-2,0"/>
         </Border>
 
 

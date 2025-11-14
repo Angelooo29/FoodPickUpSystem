@@ -3,9 +3,40 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="ReceiptPage" WindowStyle="None" AllowsTransparency="True" Height="720" Width="960" WindowStartupLocation="CenterScreen">
 
+
+    <Window.Resources>
+
+        <Style x:Key="RoundButton_Style" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="#af2532" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                Background="{TemplateBinding Background}"
+                BorderThickness="2"
+                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#de3c3c" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
     <Grid Background="#FFE3E3">
-        <Button Content="___" Click="MinimizeButton_Click" Margin="0,-650,-840,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="Bold"/>
-        <Button Content="X" Click="CloseButton_Click" Margin="0,-650,-890,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="Black" FontSize="16" FontWeight="Bold"/>
+        <Button Content="___" Click="MinimizeButton_Click" Margin="0,-650,-840,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#af2532" FontSize="16" FontWeight="Bold"/>
+        <Button Content="X" Click="CloseButton_Click" Margin="0,-650,-890,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#af2532" FontSize="16" FontWeight="Bold"/>
 
         <TextBlock x:Name="ThankYouText" Text="Thank You!" FontSize="48" FontWeight="Bold" Foreground="#af2532"
                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,30,0,0">
@@ -29,9 +60,12 @@
             VerticalAlignment="Center"
             IsHitTestVisible="False"
             Stretch="Uniform"/>
+        
 
         <StackPanel Margin="40,120,40,40">
             <TextBlock Text="Order Receipt" Foreground="#af2532" FontSize="30" FontWeight="Bold" Margin="0,0,0,20"/>
+
+            <TextBlock x:Name="OrderNumber" Margin="0,0,0,20" Foreground="#af2532" Text="Order Number" FontWeight="Bold" FontSize="25"/>
 
             <TextBlock x:Name="CustomerName" Foreground="#af2532" Text="Customer Name" FontWeight="Bold" FontSize="20"/>
             <TextBlock x:Name="ContactNumber" Foreground="#af2532" Text="Contact Number" FontWeight="Bold" FontSize="20"/>
@@ -52,10 +86,10 @@
 
             <TextBlock x:Name="TotalLabel" Foreground="#af2532" Text="Total" FontSize="30" FontWeight="Bold" Margin="0,20,0,0"/>
 
-            <Border CornerRadius="10" BorderBrush="#af2532" BorderThickness="2" Background="#af2532" Margin="0,60,700,0">
-                <Button Content="Back to Home" Click="BackToHome_Click"
+            <Border CornerRadius="10" BorderBrush="#800000" BorderThickness="0" Background="#800000" Margin="0,60,700,0">
+                <Button Content="Back to Home" Style="{StaticResource RoundButton_Style}" Click="BackToHome_Click"
                     FontSize="20" FontWeight="SemiBold" Foreground="#FFFFFF"
-                    Background="#af2532" BorderThickness="0" Height="40" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                    Background="#800000" BorderThickness="0" Height="50" VerticalAlignment="Center" Margin="0,0,0,0"/>
             </Border>
 
         </StackPanel>

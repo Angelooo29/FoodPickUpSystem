@@ -77,7 +77,15 @@ namespace FoodPickUpSystem.Pages.StallPages
         private void AddHazelnutToCart_Click(object sender, RoutedEventArgs e) => AddToCart(DishName_Hazelnut.Text, DishPrice_Hazelnut.Text, "/Images/Hazelnut.png");
         private void AddVanillaToCart_Click(object sender, RoutedEventArgs e) => AddToCart(DishName_Vanilla.Text, DishPrice_Vanilla.Text, "/Images/Vanilla.png");
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e) => this.Close();
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            var result = MessageBox.Show("Are you sure you want to close the program?", "Exit Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                App.Current.Shutdown();
+            }
+        }
         private void MinimizeButton_Click(object sender, RoutedEventArgs e) => this.WindowState = WindowState.Minimized;
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -87,14 +95,14 @@ namespace FoodPickUpSystem.Pages.StallPages
             this.Hide();
         }
 
-        private void Home_Click(object sender, RoutedEventArgs e)
+        private void BackToMenu_Click(object sender, RoutedEventArgs e)
         {
             MainWindow main = new MainWindow();
             main.Show();
             this.Close();
         }
 
-        private void GoToCart_Click(object sender, RoutedEventArgs e)
+        private void ViewYourCart_Click(object sender, RoutedEventArgs e)
         {
             CartPage cartPage = new CartPage();
             cartPage.Show();

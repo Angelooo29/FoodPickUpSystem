@@ -11,6 +11,12 @@ namespace FoodPickUpSystem.Pages.CommonPages
         {
             InitializeComponent();
 
+            string orderLetter = ((char)new Random().Next('A', 'Z' + 1)).ToString();
+            string orderDigits = new Random().Next(0, 1000000).ToString("D6");
+            string orderNumber = $"{orderLetter}-{orderDigits}";
+
+            OrderNumber.Text = $"Order No.: {orderNumber}";
+
             CustomerName.Text = $"Customer Name: {customerName}";
             ContactNumber.Text = $"Contact: {contact}";
             PaymentMethodLabel.Text = $"Payment Method: {method}";
@@ -22,7 +28,12 @@ namespace FoodPickUpSystem.Pages.CommonPages
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
-            this.Close();
+            var result = MessageBox.Show("Are you sure you want to close the program?", "Exit Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                App.Current.Shutdown();
+            }
         }
 
         private void MinimizeButton_Click(object sender, RoutedEventArgs e)

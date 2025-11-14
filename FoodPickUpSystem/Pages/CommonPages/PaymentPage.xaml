@@ -3,13 +3,43 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="PaymentPage" WindowStyle="None" AllowsTransparency="True" Height="720" Width="960" WindowStartupLocation="CenterScreen">
 
+
+    <Window.Resources>
+
+        <Style x:Key="RoundButton_Style" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="#af2532" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                Background="{TemplateBinding Background}"
+                BorderThickness="2"
+                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#de3c3c" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
     <Grid Background="#FFE3E3">
         <Border BorderBrush="#FFC7C5C5" BorderThickness="1" HorizontalAlignment="Center" Height="51" VerticalAlignment="Top" Width="920" CornerRadius="10,10,10,10" RenderTransformOrigin="0.449,0.491" Margin="0,10,0,0"/>
         <Button Content="___" Click="MinimizeButton_Click" Margin="0,-650,-840,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#800000" FontSize="16" FontWeight="Bold"/>
         <Button Content="X" Click="CloseButton_Click" Margin="0,-650,-890,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#800000" FontSize="16" FontWeight="Bold"/>
 
-        <Button Content="Cart" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="480,20,0,0" VerticalAlignment="Top" Width="89" Background="{x:Null}" BorderBrush="{x:Null}" Click="Button_Click" RenderTransformOrigin="0.492,-0.206"/>
-        <Button x:Name="Home" Content="Home" FontSize="14" Foreground="#800000" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="386,20,0,0" VerticalAlignment="Top" Width="94" Background="{x:Null}" BorderBrush="{x:Null}" RenderTransformOrigin="-0.83,0.594" Click="Home_Click"/>
+        <TextBlock Foreground="#800000" HorizontalAlignment="Center" Height="36" Margin="0,30,0,0" TextWrapping="Wrap" Text="University of Mindanao - Cafeteria Pickup System" VerticalAlignment="Top" Width="500" FontFamily="Montserrat" FontSize="15" FontWeight="Bold" TextAlignment="Center"/>
 
         <Image Source="/Images/UMLogo.png"
             Width="400"
@@ -25,17 +55,17 @@
         <StackPanel Margin="30,150,600,90">
             <TextBlock Text="Full Name" Foreground="#af2532" FontSize="16" FontWeight="SemiBold"/>
             <Border CornerRadius="10" BorderBrush="#FFD8D6D6" BorderThickness="2" Background="White" Height="41" Width="314" Margin="0,0,0,10">
-                <TextBox x:Name="NameInput" FontWeight="Bold" FontFamily="Montserrat" FontSize="20" Margin="8,1,8,1" IsReadOnly="True" Background="White" BorderThickness="0"/>
+                <TextBox x:Name="NameInput" VerticalContentAlignment="Center" FontWeight="SemiBold" FontFamily="Montserrat" FontSize="20" Margin="8,1,8,1" IsReadOnly="True" Background="White" BorderThickness="0"/>
             </Border>
 
             <TextBlock Text="Contact Number" Foreground="#af2532" FontSize="16" FontWeight="SemiBold"/>
             <Border CornerRadius="10" BorderBrush="#FFD8D6D6" BorderThickness="2" Background="White" Height="41" Width="314" Margin="0,0,0,10">
-                <TextBox x:Name="ContactInput" FontWeight="Bold" FontFamily="Montserrat" FontSize="20" Margin="8,1,8,1" Background="White" BorderThickness="0"/>
+                <TextBox x:Name="ContactInput" VerticalContentAlignment="Center" FontWeight="SemiBold" FontFamily="Montserrat" FontSize="20" Margin="8,1,8,1" Background="White" BorderThickness="0"/>
             </Border>
 
             <TextBlock Text="Payment Method" Foreground="#af2532" FontSize="16" FontWeight="SemiBold"/>
             <Border CornerRadius="10" BorderBrush="#FFD8D6D6" BorderThickness="2" Background="#E0DEDB" Height="41" Width="314" Margin="0,0,0,10">
-                <ComboBox x:Name="PaymentMethod" FontWeight="Bold" FontFamily="Montserrat" FontSize="20" Margin="4,1,4,1" IsReadOnly="True" Background="#E0DEDB" BorderThickness="0" BorderBrush="#E0DEDB">
+                <ComboBox x:Name="PaymentMethod" VerticalContentAlignment="Center" FontWeight="SemiBold" FontFamily="Montserrat" FontSize="20" Margin="4,1,4,1" IsReadOnly="True" Background="#E0DEDB" BorderThickness="0" BorderBrush="#E0DEDB">
                     <ComboBoxItem Content="Cash"/>
                     <ComboBoxItem Content="GCash"/>
                     <ComboBoxItem Content="Credit/Debit Card"/>
@@ -44,18 +74,32 @@
 
             <TextBlock Text="Reference / Card Number" Foreground="#af2532" FontSize="16" FontWeight="SemiBold"/>
             <Border CornerRadius="10" BorderBrush="#FFD8D6D6" BorderThickness="2" Background="White" Height="41" Width="314" Margin="0,0,0,10">
-                <TextBox x:Name="ReferenceInput" FontWeight="Bold" FontFamily="Montserrat" FontSize="20" Margin="8,1,8,1" Background="White" BorderThickness="0"/>
+                <TextBox x:Name="ReferenceInput" VerticalContentAlignment="Center" FontWeight="SemiBold" FontFamily="Montserrat" FontSize="20" Margin="8,1,8,1" Background="White" BorderThickness="0"/>
+            </Border>
+
+            <Border CornerRadius="10" BorderBrush="#FFD8D6D6" BorderThickness="1" Background="#800000" Height="57" Width="180" Margin="0,40,0,10">
+                <Button Content="Back to Menu" Click="BackToMenu_Click"
+                        FontSize="16" FontWeight="Bold" Foreground="White"
+                        Background="#800000" BorderThickness="0" Style="{StaticResource RoundButton_Style}"/>
             </Border>
         </StackPanel>
 
         <StackPanel Margin="480,100,30,125">
-            <TextBlock Text="Order Summary" Foreground="#800000" FontSize="30" FontWeight="Bold" Margin="0,0,0,10"/>
-            <TextBlock Text="Total Amount:" Foreground="#800000" FontSize="20"/>
-            <TextBlock x:Name="TotalAmountLabel" FontSize="20" FontWeight="Bold" Foreground="#800000" Margin="0,0,0,20"/>
-            <Border CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Background="#800000" Height="57" Width="262">
+            <TextBlock Text="Order Summary" Foreground="#af2532" FontSize="30" FontWeight="Bold" Margin="0,0,0,10"/>
+            <TextBlock Text="Total Amount:" Foreground="#af2532" FontWeight="SemiBold" FontSize="20"/>
+            <TextBlock x:Name="TotalAmountLabel" FontSize="30" FontWeight="Bold" Foreground="#af2532" Margin="0,0,0,20"/>
+
+
+            <Border CornerRadius="10" BorderBrush="#800000" BorderThickness="1" Background="#FFF5F5F5" Height="57" Width="262" Margin="0,0,0,10">
+                <Button Content="← Back to Cart" Click="BackToCart_Click"
+                        FontSize="16" FontWeight="Bold" Foreground="#800000"
+                        Background="Transparent" BorderThickness="0" Style="{StaticResource RoundButton_Style}"/>
+            </Border>
+
+            <Border CornerRadius="10" BorderBrush="#800000" BorderThickness="0" Background="#800000" Height="57" Width="262">
                 <Button Content="Confirm and Pay" Click="ConfirmPayment_Click"
-                    FontSize="16" FontWeight="SemiBold" Foreground="White"
-                    Background="#800000" BorderThickness="0" Height="44" Width="250"/>
+                    FontSize="16" FontWeight="Bold" Foreground="White"
+                    Background="#800000" Style="{StaticResource RoundButton_Style}" BorderThickness="0" Height="57" Width="262"/>
             </Border>
 
         </StackPanel>

@@ -42,7 +42,7 @@
         <Button Content="___" Foreground="#800000" Click="MinimizeButton_Click" Margin="0,-700,-900,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" FontWeight="Bold" FontSize="16"/>
         <Button Content="X" Foreground="#800000" Click="CloseButton_Click" Margin="0,-700,-960,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" FontWeight="Bold" FontSize="16"/>
 
-        <TextBlock Foreground="#800000" HorizontalAlignment="Center" Height="36" Margin="0,20,0,0" TextWrapping="Wrap" Text="The University of Mindanao - Cafeteria Pickup System" VerticalAlignment="Top" Width="500" FontFamily="Montserrat" FontSize="15" FontWeight="Bold" TextAlignment="Center"/>
+        <TextBlock Foreground="#800000" HorizontalAlignment="Center" Height="36" Margin="0,20,0,0" TextWrapping="Wrap" Text="University of Mindanao - Cafeteria Pickup System" VerticalAlignment="Top" Width="500" FontFamily="Montserrat" FontSize="15" FontWeight="Bold" TextAlignment="Center"/>
 
         <TextBlock Foreground="#800000" HorizontalAlignment="Center" Height="36" Margin="0,69,0,0" TextWrapping="Wrap" Text="Welcome to UMunch!" VerticalAlignment="Top" Width="316" FontFamily="Montserrat" FontSize="30" FontWeight="Bold" TextAlignment="Center"/>
 

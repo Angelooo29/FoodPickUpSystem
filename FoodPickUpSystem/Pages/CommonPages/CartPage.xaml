@@ -3,16 +3,46 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="CartPage" WindowStyle="None" AllowsTransparency="True" Height="720" Width="960" Background="#FFE3E3" WindowStartupLocation="CenterScreen">
 
+
+    <Window.Resources>
+
+        <Style x:Key="RoundButton_Style" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="#af2532" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                Background="{TemplateBinding Background}"
+                BorderThickness="2"
+                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#de3c3c" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
     <Grid Background="#FFE3E3" Margin="20">
 
         <Border BorderBrush="#FFC7C5C5" BorderThickness="1" HorizontalAlignment="Center" Height="50" VerticalAlignment="Top" Width="920" CornerRadius="10,10,10,10" RenderTransformOrigin="0.449,0.491"/>
         <Button Content="___" Click="MinimizeButton_Click" Margin="0,-640,-840,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#800000" FontSize="16" FontWeight="Bold"/>
         <Button Content="X" Click="CloseButton_Click" Margin="0,-640,-890,0" Width="30" Height="30" Background="Transparent" BorderThickness="0" Foreground="#800000" FontSize="16" FontWeight="Bold"/>
 
-        <Button Content="Cart" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="480,12,0,0" VerticalAlignment="Top" Width="89" Background="{x:Null}" BorderBrush="{x:Null}" Click="Button_Click" RenderTransformOrigin="0.492,-0.206"/>
-        <Button x:Name="Home" Content="Home" FontSize="14" Foreground="#FF61001B" FontWeight="SemiBold" HorizontalAlignment="Left" Height="26" Margin="386,12,0,0" VerticalAlignment="Top" Width="94" Background="{x:Null}" BorderBrush="{x:Null}" RenderTransformOrigin="-0.83,0.594" Click="Home_Click"/>
+        <TextBlock Foreground="#800000" HorizontalAlignment="Center" Height="36" Margin="0,20,0,0" TextWrapping="Wrap" Text="University of Mindanao - Cafeteria Pickup System" VerticalAlignment="Top" Width="500" FontFamily="Montserrat" FontSize="15" FontWeight="Bold" TextAlignment="Center"/>
 
-        <TextBlock Text="Your Cart" Foreground="#800000" FontSize="30" FontWeight="Bold" FontFamily="Segoe UI" Margin="20,80,0,0"/>
+        <TextBlock Text="Your Cart" Foreground="#af2532" FontSize="30" FontWeight="Bold" FontFamily="Segoe UI" Margin="20,80,0,0"/>
 
         <ScrollViewer Margin="20,130,480,30" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <ItemsControl x:Name="CartList" Width="358">
@@ -62,20 +92,20 @@
         </ScrollViewer>
 
         <StackPanel Margin="500,130,20,30">
-            <TextBlock FontFamily="Segoe UI" Text="Order Summary" FontSize="30" FontWeight="Bold" Foreground="#800000" Margin="0,0,0,10"/>
-            <TextBlock Foreground="#800000" FontFamily="Segoe UI" Text="Subtotal:" FontSize="20"/>
-            <TextBlock x:Name="TotalPriceLabel" FontFamily="Segoe UI" FontSize="20" FontWeight="Bold" Foreground="#800000" Margin="0,0,0,20"/>
+            <TextBlock FontFamily="Segoe UI" Text="Order Summary" FontSize="30" FontWeight="Bold" Foreground="#af2532" Margin="0,0,0,10"/>
+            <TextBlock Foreground="#af2532" FontFamily="Segoe UI" Text="Subtotal:" FontWeight="SemiBold" FontSize="20"/>
+            <TextBlock x:Name="TotalPriceLabel" FontFamily="Segoe UI" FontSize="30" FontWeight="Bold" Foreground="#af2532" Margin="0,0,0,20"/>
 
-            <Border CornerRadius="10" BorderBrush="#FFD8D6D6" BorderThickness="2" Background="#FFF5F5F5" Height="54" Width="369" Margin="0,0,0,10">
+            <Border CornerRadius="10" BorderBrush="#800000" BorderThickness="1" Background="#FFF5F5F5" Height="57" Width="262" Margin="0,0,0,10">
                 <Button Content="← Continue Shopping" Click="Home_Click"
-                        FontSize="14" FontWeight="SemiBold" Foreground="#800000"
-                        Background="Transparent" BorderThickness="0"/>
+                        FontSize="16" FontWeight="Bold" Foreground="#800000"
+                        Background="Transparent" BorderThickness="0" Style="{StaticResource RoundButton_Style}"/>
             </Border>
 
-            <Border CornerRadius="10" BorderBrush="#800000" BorderThickness="2" Background="#800000" Height="57" Width="262">
-                <Button Content="Confirm Order and Pay" Click="GoToPayment_Click"
-                        FontSize="16" FontWeight="SemiBold" Foreground="White"
-                        Background="Transparent" BorderThickness="0"/>
+            <Border CornerRadius="10" BorderBrush="#800000" BorderThickness="0" Background="#800000" Height="57" Width="262">
+                <Button Content="Proceed to Payment" Click="GoToPayment_Click"
+                        FontSize="16" FontWeight="Bold" Foreground="White"
+                        Background="Transparent" BorderThickness="0" Style="{StaticResource RoundButton_Style}"/>
             </Border>
         </StackPanel>
     </Grid>

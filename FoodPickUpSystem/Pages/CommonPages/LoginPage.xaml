@@ -75,15 +75,23 @@
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="#af2532" />
+            <Setter Property="Foreground" Value="White" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                                BorderBrush="#af2532"
-                                BorderThickness="2"
-                                CornerRadius="10">
+                        <Border x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="#af2532"
+                        BorderThickness="2"
+                        CornerRadius="10">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#de3c3c" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -159,7 +167,7 @@
                             <TextBlock Text="Password" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold" Foreground="#af2532" Margin="150,0,0,0" Height="18"/>
                             <PasswordBox x:Name="SignUpPassword" Margin="10" Style="{StaticResource LightPasswordBox_Style}" />
                         </StackPanel>
-                        <Button x:Name="RegisterButton" Background="#af2532" Content="Register"
+                        <Button x:Name="RegisterButton" FontSize="16" Background="#af2532" Content="Register"
                             Foreground="White" Style="{StaticResource RoundButton_Style}" Click="RegisterButton_Click" Height="40" />
 
 
@@ -219,7 +227,7 @@
                               Checked="ShowPasswordCheckbox_Checked"
                               Unchecked="ShowPasswordCheckbox_Unchecked" />
 
-                        <Button x:Name="LoginButton" Margin="10" Background="#af2532" Content="Login"
+                        <Button x:Name="LoginButton" FontSize="16" Margin="10" Background="#af2532" Content="Login"
                             Foreground="White" Style="{StaticResource RoundButton_Style}" Click="LoginButton_Click" />
                     </StackPanel>
                 </Border>

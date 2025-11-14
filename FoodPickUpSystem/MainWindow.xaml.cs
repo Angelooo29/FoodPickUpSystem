@@ -123,7 +123,15 @@ namespace FoodPickUpSystem
             }
         }
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            var result = MessageBox.Show("Are you sure you want to close the program?", "Exit Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                App.Current.Shutdown();
+            }
+        }
         private void MinimizeButton_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
 
         private void UpdateStallsVisibility()
@@ -131,7 +139,6 @@ namespace FoodPickUpSystem
             string selectedCategory = (All?.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "All Stalls";
             string searchText = SearchTextBox?.Text?.ToLower().Trim() ?? "";
 
-            // Ignore placeholder text
             if (searchText.Contains("search dishes") || string.IsNullOrWhiteSpace(searchText))
                 searchText = "";
 
@@ -152,7 +159,6 @@ namespace FoodPickUpSystem
                 bool matchesCategory = true;
                 bool matchesSearch = true;
 
-                // Check category match
                 if (selectedCategory != "All Stalls")
                 {
                     if (StallCategories.TryGetValue(stall.Key, out var categories))
@@ -165,13 +171,11 @@ namespace FoodPickUpSystem
                     }
                 }
 
-                // Check search match
                 if (!string.IsNullOrEmpty(searchText))
                 {
                     matchesSearch = HasMatchingDish(stall.Key, searchText);
                 }
 
-                // Apply visibility
                 if (stall.Value != null)
                 {
                     stall.Value.Visibility = (matchesCategory && matchesSearch) ? Visibility.Visible : Visibility.Collapsed;
